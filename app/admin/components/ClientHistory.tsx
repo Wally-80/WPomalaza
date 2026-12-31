@@ -158,11 +158,11 @@ export default function ClientHistory({ proposals, inquiries }: ClientHistoryPro
              </div>
            </div>
            <div className="relative group">
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-emerald-500 transition-colors" />
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-brand-500 transition-colors" />
               <input 
                 type="text"
                 placeholder="Search database..."
-                className="w-full pl-12 pr-6 py-3.5 bg-gray-50/50 border border-gray-100 rounded-2xl outline-none font-bold text-sm transition-all focus:border-emerald-500 focus:bg-white focus:shadow-lg focus:shadow-emerald-500/5"
+                className="w-full pl-12 pr-6 py-3.5 bg-gray-50/50 border border-gray-100 rounded-2xl outline-none font-bold text-sm transition-all focus:border-brand-500 focus:bg-white focus:shadow-lg focus:shadow-brand-500/5"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
               />
@@ -176,25 +176,25 @@ export default function ClientHistory({ proposals, inquiries }: ClientHistoryPro
               onClick={() => setSelectedEmail(client.email)}
               className={`w-full p-5 rounded-2xl flex items-center gap-4 transition-all group relative overflow-hidden ${
                 selectedEmail === client.email 
-                  ? 'bg-emerald-50 border border-emerald-100' 
+                  ? 'bg-brand-50 border border-brand-100' 
                   : 'hover:bg-gray-50 border border-transparent'
               }`}
              >
                 {selectedEmail === client.email && (
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500" />
                 )}
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-lg font-black text-white shadow-lg shrink-0 ${getAvatarColor(client.name)}`}>
                    {client.name.charAt(0)}
                 </div>
                 <div className="flex-1 text-left min-w-0">
-                   <h4 className={`font-black text-base tracking-tight truncate mb-0.5 ${selectedEmail === client.email ? 'text-emerald-900' : 'text-gray-900'}`}>
+                   <h4 className={`font-black text-base tracking-tight truncate mb-0.5 ${selectedEmail === client.email ? 'text-brand-900' : 'text-gray-900'}`}>
                      {client.name}
                    </h4>
                    <p className="text-[10px] font-black uppercase tracking-wider text-gray-400 truncate">
                      {client.company}
                    </p>
                 </div>
-                <ChevronRight className={`w-4 h-4 transition-all ${selectedEmail === client.email ? 'text-emerald-500 translate-x-1' : 'text-gray-200'}`} />
+                <ChevronRight className={`w-4 h-4 transition-all ${selectedEmail === client.email ? 'text-brand-500 translate-x-1' : 'text-gray-200'}`} />
              </button>
            ))}
 
@@ -231,8 +231,8 @@ export default function ClientHistory({ proposals, inquiries }: ClientHistoryPro
                     </div>
                     
                     <div className="flex flex-wrap gap-3">
-                       <a href={`mailto:${selectedClient.email}`} className="flex items-center gap-3 bg-gray-50 px-5 py-3 rounded-xl border border-gray-100 hover:bg-white hover:border-emerald-500 hover:text-emerald-600 transition-all group">
-                          <Mail className="w-4 h-4 text-gray-400 group-hover:text-emerald-500" />
+                       <a href={`mailto:${selectedClient.email}`} className="flex items-center gap-3 bg-gray-50 px-5 py-3 rounded-xl border border-gray-100 hover:bg-white hover:border-brand-500 hover:text-brand-600 transition-all group">
+                          <Mail className="w-4 h-4 text-gray-400 group-hover:text-brand-500" />
                           <span className="text-xs font-black tracking-tight">{selectedClient.email}</span>
                        </a>
                        <div className="flex items-center gap-3 bg-gray-50 px-5 py-3 rounded-xl border border-gray-100">
@@ -286,10 +286,10 @@ export default function ClientHistory({ proposals, inquiries }: ClientHistoryPro
                             
                             {event.type !== 'inquiry' && (
                               <button 
-                                className="px-5 py-3 bg-gray-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-emerald-500 transition-all flex items-center gap-2 whitespace-nowrap active:scale-95 shadow-lg shadow-gray-900/10 shrink-0"
+                                className="px-5 py-3 bg-gray-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-500 transition-all flex items-center gap-2 whitespace-nowrap active:scale-95 shadow-lg shadow-gray-900/10 shrink-0"
                               >
                                 View Entry
-                                <ArrowUpRight className="w-3 h-3 text-emerald-400" />
+                                <ArrowUpRight className="w-3 h-3 text-brand-400" />
                               </button>
                             )}
                          </div>

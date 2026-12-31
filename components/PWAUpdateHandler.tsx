@@ -61,12 +61,12 @@ export default function PWAUpdateHandler() {
 
   return (
     <div className="fixed bottom-6 left-6 right-6 z-[9999] md:left-auto md:right-8 md:max-w-sm animate-in fade-in slide-in-from-bottom-5 duration-500">
-      <div className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] p-6 border border-emerald-50 relative overflow-hidden group">
+      <div className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] p-6 border border-brand-50 relative overflow-hidden group">
         {/* Decorative background sparkle */}
-        <div className="absolute -top-4 -right-4 w-16 h-16 bg-emerald-50 rounded-full blur-2xl opacity-60 group-hover:scale-150 transition-transform duration-700" />
+        <div className="absolute -top-4 -right-4 w-16 h-16 bg-brand-50 rounded-full blur-2xl opacity-60 group-hover:scale-150 transition-transform duration-700" />
         
         <div className="flex items-start gap-4 p-1">
-          <div className="w-12 h-12 bg-emerald-50 text-emerald-500 rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-12 h-12 bg-brand-50 text-brand-500 rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
             <Sparkles className="w-6 h-6 animate-pulse" />
           </div>
           
@@ -81,7 +81,7 @@ export default function PWAUpdateHandler() {
             <div className="flex items-center gap-3 mt-5">
               <button
                 onClick={handleUpdate}
-                className="flex-1 flex items-center justify-center gap-2 py-3 bg-emerald-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 hover:bg-emerald-600 transition-all active:scale-95"
+                className="flex-1 flex items-center justify-center gap-2 py-3 bg-brand-500 text-white rounded-xl font-bold text-sm shadow-lg shadow-brand-500/20 hover:bg-brand-600 transition-all active:scale-95"
               >
                 <RefreshCw className="w-4 h-4" />
                 {t.pwa.updateButton}

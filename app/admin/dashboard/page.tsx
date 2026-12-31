@@ -162,7 +162,7 @@ export default function AdminDashboard() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
+        <Loader2 className="w-12 h-12 text-brand-500 animate-spin" />
       </div>
     )
   }
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
       <aside className={`fixed left-0 top-0 bottom-0 w-80 bg-white border-r border-gray-100 p-10 z-50 transition-all duration-500 lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="mb-16">
           <div className="text-3xl font-black text-gray-900 tracking-tighter flex items-center gap-4">
-             <div className="relative w-12 h-12 bg-emerald-50 rounded-2xl overflow-hidden shadow-sm border border-emerald-100/50">
+             <div className="relative w-12 h-12 bg-brand-50 rounded-2xl overflow-hidden shadow-sm border border-brand-100/50">
                <Image 
                 src="/icon.png" 
                 alt="WP Logo" 
@@ -201,7 +201,7 @@ export default function AdminDashboard() {
              </div>
              {portalSettings.title}
           </div>
-          <p className="text-[10px] text-emerald-600 font-black tracking-[0.2em] uppercase opacity-40 italic mt-3 pl-1">{portalSettings.subtitle}</p>
+          <p className="text-[10px] text-brand-600 font-black tracking-[0.2em] uppercase opacity-40 italic mt-3 pl-1">{portalSettings.subtitle}</p>
         </div>
 
         <nav className="space-y-3 flex-1">
@@ -214,7 +214,7 @@ export default function AdminDashboard() {
               }}
               className={`w-full group px-6 py-4 rounded-[1.5rem] flex items-center gap-4 font-extrabold text-sm transition-all relative ${
                 activeTab === item.id 
-                  ? 'bg-emerald-500 text-white shadow-xl shadow-emerald-500/20' 
+                  ? 'bg-brand-500 text-white shadow-xl shadow-brand-500/20' 
                   : 'text-gray-400 hover:bg-gray-50 hover:text-gray-600'
               }`}
             >
@@ -250,7 +250,7 @@ export default function AdminDashboard() {
                {/* Dashboard Header Bar */}
                <div className="flex justify-between items-center mb-12">
                   <div className="hidden lg:block">
-                     <p className="text-[10px] font-black text-emerald-600 uppercase tracking-[0.3em]">Operational Oversight</p>
+                     <p className="text-[10px] font-black text-brand-600 uppercase tracking-[0.3em]">Operational Oversight</p>
                      <h2 className="text-2xl font-black text-gray-900 tracking-tight">System Overview</h2>
                   </div>
                   
@@ -284,7 +284,7 @@ export default function AdminDashboard() {
                     setEditingProject(null)
                     setIsFormOpen(true)
                   }}
-                  className="flex items-center gap-4 px-10 py-5 bg-gray-900 text-white rounded-[2rem] font-black text-lg hover:bg-emerald-600 transition-all shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-emerald-500/20 active:scale-95"
+                  className="flex items-center gap-4 px-10 py-5 bg-gray-900 text-white rounded-[2rem] font-black text-lg hover:bg-brand-600 transition-all shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-brand-500/20 active:scale-95"
                 >
                   <Plus className="w-6 h-6" />
                   Add New Work
@@ -304,7 +304,7 @@ export default function AdminDashboard() {
               {/* Project Grid */}
               <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-10">
                 {projects.map((project) => (
-                  <div key={project.id} className="group h-full bg-white rounded-[3rem] border border-gray-100 hover:border-emerald-100 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-700 flex flex-col">
+                  <div key={project.id} className="group h-full bg-white rounded-[3rem] border border-gray-100 hover:border-brand-100 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-brand-500/5 transition-all duration-700 flex flex-col">
                     <div className="relative aspect-video bg-gray-50/80 overflow-hidden flex items-center justify-center">
                       {project.image_url ? (
                         <Image 
@@ -322,20 +322,20 @@ export default function AdminDashboard() {
                         <button 
                           onClick={(e) => { e.stopPropagation(); moveProject(project.id, 'up') }}
                           title="Move Up"
-                          className="p-3 lg:p-4 bg-white/95 backdrop-blur text-emerald-600 rounded-2xl shadow-xl hover:bg-emerald-500 hover:text-white transition-all active:scale-90"
+                          className="p-3 lg:p-4 bg-white/95 backdrop-blur text-brand-600 rounded-2xl shadow-xl hover:bg-brand-500 hover:text-white transition-all active:scale-90"
                         >
                           <ChevronUp className="w-4 h-4 lg:w-5 lg:h-5" />
                         </button>
                         <button 
                           onClick={(e) => { e.stopPropagation(); moveProject(project.id, 'down') }}
                           title="Move Down"
-                          className="p-3 lg:p-4 bg-white/95 backdrop-blur text-emerald-600 rounded-2xl shadow-xl hover:bg-emerald-500 hover:text-white transition-all active:scale-90"
+                          className="p-3 lg:p-4 bg-white/95 backdrop-blur text-brand-600 rounded-2xl shadow-xl hover:bg-brand-500 hover:text-white transition-all active:scale-90"
                         >
                           <ChevronDown className="w-4 h-4 lg:w-5 lg:h-5" />
                         </button>
                         <button 
                           onClick={() => openEdit(project)}
-                          className="p-3 lg:p-4 bg-white/95 backdrop-blur text-gray-900 rounded-2xl shadow-xl hover:bg-emerald-500 hover:text-white transition-all active:scale-90"
+                          className="p-3 lg:p-4 bg-white/95 backdrop-blur text-gray-900 rounded-2xl shadow-xl hover:bg-brand-500 hover:text-white transition-all active:scale-90"
                         >
                           <Edit2 className="w-4 h-4 lg:w-5 lg:h-5" />
                         </button>
@@ -350,12 +350,12 @@ export default function AdminDashboard() {
                     
                     <div className="p-10 flex-1 flex flex-col justify-between">
                       <div>
-                        <h3 className="text-2xl font-black text-gray-900 mb-4 group-hover:text-emerald-600 transition-colors">{project.title}</h3>
+                        <h3 className="text-2xl font-black text-gray-900 mb-4 group-hover:text-brand-600 transition-colors">{project.title}</h3>
                         <p className="text-gray-500 font-medium text-sm line-clamp-3 mb-8 leading-relaxed italic pr-4">"{project.description}"</p>
                         
                         <div className="flex flex-wrap gap-2 mb-4">
                           {project.technologies.slice(0, 3).map(tech => (
-                            <span key={tech} className="px-4 py-1.5 bg-gray-50 text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl border border-gray-100 group-hover:bg-emerald-50 group-hover:text-emerald-500 transition-colors">
+                            <span key={tech} className="px-4 py-1.5 bg-gray-50 text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl border border-gray-100 group-hover:bg-brand-50 group-hover:text-brand-500 transition-colors">
                               {tech}
                             </span>
                           ))}
@@ -363,7 +363,7 @@ export default function AdminDashboard() {
                       </div>
 
                       <div className="flex gap-4 pt-8 border-t border-gray-50 mt-6">
-                         <a href={project.live_url} target="_blank" className="flex-1 h-14 flex items-center justify-center bg-gray-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.15em] transition-all hover:bg-emerald-600 shadow-lg active:scale-95">
+                         <a href={project.live_url} target="_blank" className="flex-1 h-14 flex items-center justify-center bg-gray-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.15em] transition-all hover:bg-brand-600 shadow-lg active:scale-95">
                           <ExternalLink className="w-4 h-4 mr-2" />
                           Live Demo
                         </a>
@@ -375,9 +375,9 @@ export default function AdminDashboard() {
                 {/* Empty State / Add New Card */}
                 <div 
                   onClick={() => setIsFormOpen(true)}
-                  className="group cursor-pointer bg-emerald-50/20 rounded-[3rem] border-4 border-dashed border-emerald-100 hover:border-emerald-500 hover:bg-emerald-500/5 transition-all p-12 flex flex-col items-center justify-center text-center gap-6 min-h-[450px]"
+                  className="group cursor-pointer bg-brand-50/20 rounded-[3rem] border-4 border-dashed border-brand-100 hover:border-brand-500 hover:bg-brand-500/5 transition-all p-12 flex flex-col items-center justify-center text-center gap-6 min-h-[450px]"
                 >
-                  <div className="w-24 h-24 bg-emerald-500 text-white rounded-[2.5rem] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl shadow-emerald-500/20">
+                  <div className="w-24 h-24 bg-brand-500 text-white rounded-[2.5rem] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl shadow-brand-500/20">
                     <Plus className="w-12 h-12" />
                   </div>
                   <div>

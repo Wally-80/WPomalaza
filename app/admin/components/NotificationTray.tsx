@@ -82,7 +82,7 @@ export default function NotificationTray({ proposals, inquiries, activeTab, onTa
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className={`relative p-4 rounded-2xl transition-all active:scale-90 ${
-          isOpen ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'bg-white text-gray-400 border border-gray-100'
+          isOpen ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/20' : 'bg-white text-gray-400 border border-gray-100'
         }`}
       >
         <Bell className="w-6 h-6" />
@@ -101,7 +101,7 @@ export default function NotificationTray({ proposals, inquiries, activeTab, onTa
              <div className="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/50">
                 <h4 className="text-xl font-black text-gray-900 tracking-tight flex items-center gap-3">
                    Activity Hub
-                   <span className="px-3 py-1 bg-emerald-100 text-emerald-600 text-[10px] rounded-full uppercase tracking-widest">{unreadCount} New</span>
+                   <span className="px-3 py-1 bg-brand-100 text-brand-600 text-[10px] rounded-full uppercase tracking-widest">{unreadCount} New</span>
                 </h4>
                 <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-gray-900">
                    <X className="w-5 h-5" />
@@ -119,7 +119,7 @@ export default function NotificationTray({ proposals, inquiries, activeTab, onTa
                     {notifications.map((n) => (
                       <div 
                         key={n.id} 
-                        className={`p-6 hover:bg-emerald-50/30 transition-all group relative cursor-pointer ${n.unread ? 'bg-emerald-50/10' : ''}`}
+                        className={`p-6 hover:bg-brand-50/30 transition-all group relative cursor-pointer ${n.unread ? 'bg-brand-50/10' : ''}`}
                         onClick={() => {
                           if (n.type === 'inquiry') onTabChange('inbox')
                           if (n.type.includes('proposal')) onTabChange('proposals')
@@ -140,13 +140,13 @@ export default function NotificationTray({ proposals, inquiries, activeTab, onTa
                                <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">
                                   {n.time.toLocaleDateString()} &bull; {n.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                </p>
-                               <h5 className={`text-sm font-black text-gray-900 tracking-tight ${n.unread ? 'text-emerald-600' : ''}`}>{n.title}</h5>
+                               <h5 className={`text-sm font-black text-gray-900 tracking-tight ${n.unread ? 'text-brand-600' : ''}`}>{n.title}</h5>
                                <p className="text-xs text-gray-500 font-medium leading-relaxed italic">{n.description}</p>
                             </div>
                             <ChevronRight className="w-4 h-4 text-gray-300 ml-auto group-hover:translate-x-1 transition-transform" />
                          </div>
                          {n.unread && (
-                           <div className="absolute top-1/2 -translate-y-1/2 right-2 w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+                           <div className="absolute top-1/2 -translate-y-1/2 right-2 w-1.5 h-1.5 bg-brand-500 rounded-full" />
                          )}
                       </div>
                     ))}
@@ -160,7 +160,7 @@ export default function NotificationTray({ proposals, inquiries, activeTab, onTa
                     onTabChange('clients')
                     setIsOpen(false)
                   }}
-                  className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 hover:text-emerald-700 transition-colors flex items-center gap-2"
+                  className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 hover:text-brand-700 transition-colors flex items-center gap-2"
                 >
                    View All Client History
                    <ChevronRight className="w-3 h-3" />

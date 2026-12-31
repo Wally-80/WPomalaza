@@ -62,7 +62,7 @@ export default function InquiryInbox() {
   if (loading) {
     return (
       <div className="flex items-center justify-center p-20">
-        <Loader2 className="w-10 h-10 text-emerald-500 animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-500 animate-spin" />
       </div>
     )
   }
@@ -78,13 +78,13 @@ export default function InquiryInbox() {
         <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200/50">
           <button 
             onClick={() => setFilter('all')}
-            className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${filter === 'all' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
+            className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${filter === 'all' ? 'bg-white text-brand-600 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
           >
             All
           </button>
           <button 
             onClick={() => setFilter('unread')}
-            className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${filter === 'unread' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
+            className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${filter === 'unread' ? 'bg-white text-brand-600 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
           >
             Unread
           </button>
@@ -103,15 +103,15 @@ export default function InquiryInbox() {
             <div 
               key={msg.id} 
               onClick={() => markAsRead(msg.id, msg.read)}
-              className={`group bg-white p-8 rounded-[2.5rem] border transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5 ${
-                !msg.read ? 'border-emerald-200 bg-emerald-50/10 shadow-sm' : 'border-gray-100 opacity-80 hover:opacity-100'
+              className={`group bg-white p-8 rounded-[2.5rem] border transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/5 ${
+                !msg.read ? 'border-brand-200 bg-brand-50/10 shadow-sm' : 'border-gray-100 opacity-80 hover:opacity-100'
               }`}
             >
               <div className="flex flex-col md:flex-row gap-8">
                 {/* Sender Info */}
                 <div className="md:w-64 space-y-4">
                   <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-black ${!msg.read ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-400'}`}>
+                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-black ${!msg.read ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-400'}`}>
                       {msg.name.charAt(0)}
                     </div>
                     <div>
@@ -119,7 +119,7 @@ export default function InquiryInbox() {
                       <p className="text-xs text-gray-400 font-bold tracking-tight uppercase">{msg.timestamp?.toDate().toLocaleDateString()}</p>
                     </div>
                   </div>
-                  <a href={`mailto:${msg.email}`} className="flex items-center gap-2 group/link text-sm font-bold text-gray-500 hover:text-emerald-500 transition-colors bg-gray-50 p-3 rounded-xl border border-gray-100">
+                  <a href={`mailto:${msg.email}`} className="flex items-center gap-2 group/link text-sm font-bold text-gray-500 hover:text-brand-500 transition-colors bg-gray-50 p-3 rounded-xl border border-gray-100">
                     <Mail className="w-4 h-4" />
                     <span className="truncate">{msg.email}</span>
                   </a>
@@ -129,7 +129,7 @@ export default function InquiryInbox() {
                 <div className="flex-1 flex flex-col justify-between pt-2">
                    <div className="space-y-4">
                       <div className="flex items-start gap-3">
-                         <MessageSquare className={`w-5 h-5 flex-shrink-0 mt-1 ${!msg.read ? 'text-emerald-500' : 'text-gray-300'}`} />
+                         <MessageSquare className={`w-5 h-5 flex-shrink-0 mt-1 ${!msg.read ? 'text-brand-500' : 'text-gray-300'}`} />
                          <p className="text-gray-600 font-medium leading-relaxed italic pr-6 group-hover:text-gray-900 transition-colors">
                            "{msg.message}"
                          </p>
@@ -154,8 +154,8 @@ export default function InquiryInbox() {
               {!msg.read && (
                 <div className="absolute top-6 left-6 translate-x-[-50%] translate-y-[-50%]">
                    <span className="flex h-4 w-4">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-4 w-4 bg-brand-500"></span>
                    </span>
                 </div>
               )}

@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     title: "WPomalaza",
   },
   icons: {
-    icon: "/icon.png?v=4",
-    apple: "/apple-icon.png?v=4",
+    icon: "/icon.png?v=5",
+    apple: "/apple-icon.png?v=5",
   },
   openGraph: {
     title: "WPomalaza | Professional Portfolio",
@@ -55,7 +55,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#10b981",
+  themeColor: "#245dcb",
 };
 
 export default function RootLayout({

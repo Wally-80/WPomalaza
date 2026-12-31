@@ -98,7 +98,7 @@ export default function AdminLogin() {
   if (isAuthenticating) {
     return (
       <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-6 font-sans">
-        <div className="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-[2rem] flex items-center justify-center mb-6 animate-pulse shadow-sm">
+        <div className="w-20 h-20 bg-brand-50 text-brand-500 rounded-[2rem] flex items-center justify-center mb-6 animate-pulse shadow-sm">
           <Chrome className="w-10 h-10 animate-spin" />
         </div>
         <h2 className="text-xl font-black text-gray-900 tracking-tight">Authenticating...</h2>
@@ -112,13 +112,13 @@ export default function AdminLogin() {
       <div className="max-w-md w-full bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-12 border border-gray-100 relative overflow-hidden">
         
         {/* Soft decorative background circles */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 opacity-60" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 opacity-60" />
         <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 opacity-60" />
 
         <div className="text-center mb-12 relative">
           <div className="w-24 h-24 mx-auto mb-8 relative group">
-            <div className="absolute inset-0 bg-emerald-500/10 rounded-[2.5rem] blur-2xl group-hover:bg-emerald-500/20 transition-all duration-700" />
-            <div className="relative w-full h-full bg-white rounded-[2.5rem] shadow-xl border border-emerald-50 overflow-hidden p-2">
+            <div className="absolute inset-0 bg-brand-500/10 rounded-[2.5rem] blur-2xl group-hover:bg-brand-500/20 transition-all duration-700" />
+            <div className="relative w-full h-full bg-white rounded-[2.5rem] shadow-xl border border-brand-50 overflow-hidden p-2">
               <Image 
                 src="/icon.png" 
                 alt="WP Logo" 
@@ -143,7 +143,7 @@ export default function AdminLogin() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-12 pr-4 py-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-bold transition-all"
+                className="w-full pl-12 pr-4 py-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-bold transition-all"
                 placeholder="Admin Email"
                 required
               />
@@ -152,14 +152,14 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-3 py-5 bg-emerald-500 text-white rounded-2xl font-bold text-lg shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 transition-all active:scale-95 disabled:bg-gray-100 disabled:text-gray-400"
+              className="w-full flex items-center justify-center gap-3 py-5 bg-brand-500 text-white rounded-2xl font-bold text-lg shadow-xl shadow-brand-500/20 hover:bg-brand-600 transition-all active:scale-95 disabled:bg-gray-100 disabled:text-gray-400"
             >
               Send Reset Link
             </button>
             <button 
               type="button" 
               onClick={() => setIsResetMode(false)}
-              className="w-full text-center text-sm font-bold text-gray-400 hover:text-emerald-500 transition-colors"
+              className="w-full text-center text-sm font-bold text-gray-400 hover:text-brand-500 transition-colors"
             >
               Back to Login
             </button>
@@ -173,7 +173,7 @@ export default function AdminLogin() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-bold transition-all"
+                  className="w-full pl-12 pr-4 py-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-bold transition-all"
                   placeholder="Email Address"
                   required
                 />
@@ -185,7 +185,7 @@ export default function AdminLogin() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-bold transition-all"
+                  className="w-full pl-12 pr-4 py-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-bold transition-all"
                   placeholder="Password"
                   required
                 />
@@ -195,7 +195,7 @@ export default function AdminLogin() {
                 <button 
                   type="button"
                   onClick={() => setIsResetMode(true)}
-                  className="text-sm font-bold text-gray-400 hover:text-emerald-500 transition-colors"
+                  className="text-sm font-bold text-gray-400 hover:text-brand-500 transition-colors"
                 >
                   Forgot Password?
                 </button>
@@ -204,7 +204,7 @@ export default function AdminLogin() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-3 py-5 bg-emerald-500 text-white rounded-2xl font-bold text-lg shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 transition-all active:scale-95 disabled:bg-gray-100 disabled:text-gray-400"
+                className="w-full flex items-center justify-center gap-3 py-5 bg-brand-500 text-white rounded-2xl font-bold text-lg shadow-xl shadow-brand-500/20 hover:bg-brand-600 transition-all active:scale-95 disabled:bg-gray-100 disabled:text-gray-400"
               >
                 {loading ? 'Processing...' : (
                   <>
@@ -225,7 +225,7 @@ export default function AdminLogin() {
                disabled={loading}
                className="w-full flex items-center justify-center gap-4 py-5 bg-white border-2 border-gray-50 text-gray-600 rounded-2xl font-bold hover:bg-gray-50 hover:border-gray-100 transition-all active:scale-[0.98]"
             >
-               <Chrome className="w-6 h-6 text-emerald-500" />
+               <Chrome className="w-6 h-6 text-brand-500" />
                Log in with Google
             </button>
           </>
@@ -239,7 +239,7 @@ export default function AdminLogin() {
           </div>
         )}
         {success && (
-          <div className="mt-8 flex items-center gap-4 p-5 bg-emerald-50 text-emerald-600 rounded-2xl text-sm font-bold border border-emerald-100 animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div className="mt-8 flex items-center gap-4 p-5 bg-brand-50 text-brand-600 rounded-2xl text-sm font-bold border border-brand-100 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <CheckCircle2 className="w-6 h-6" />
             <p>{success}</p>
           </div>

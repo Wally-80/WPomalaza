@@ -97,7 +97,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
               onClick={() => setActiveSubTab(tab.id as any)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-black text-sm transition-all whitespace-nowrap ${
                 activeSubTab === tab.id 
-                  ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
+                  ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/20' 
                   : 'text-gray-400 hover:bg-gray-50 hover:text-gray-600'
               }`}
             >
@@ -113,69 +113,69 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
           {activeSubTab === 'client' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in slide-in-from-bottom-4">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Client Full Name</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Client Full Name</label>
                 <input
                   required
                   type="text"
                   placeholder="e.g. John Doe"
-                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-emerald-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
+                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-brand-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
                   value={formData.clientName}
                   onChange={e => setFormData({ ...formData, clientName: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Company Name</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Company Name</label>
                 <input
                   required
                   type="text"
                   placeholder="e.g. Acme Corp"
-                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-emerald-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
+                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-brand-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
                   value={formData.companyName}
                   onChange={e => setFormData({ ...formData, companyName: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Email Address</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Email Address</label>
                 <input
                   required
                   type="email"
                   placeholder="john@example.com"
-                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-emerald-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
+                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-brand-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
                   value={formData.email}
                   onChange={e => setFormData({ ...formData, email: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Phone Number</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Phone Number</label>
                 <input
                   type="text"
                   placeholder="+1 (555) 000-0000"
-                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-emerald-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
+                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-brand-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
                   value={formData.phone}
                   onChange={e => setFormData({ ...formData, phone: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Estimated Start Date</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Estimated Start Date</label>
                 <input
                   type="text"
                   placeholder="e.g. May 2026"
-                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-emerald-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
+                  className="w-full p-5 bg-gray-50 border border-transparent focus:border-brand-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm"
                   value={formData.startDate}
                   onChange={e => setFormData({ ...formData, startDate: e.target.value })}
                 />
               </div>
 
               <div className="space-y-2 col-span-full">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Preferred Payment Model</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Preferred Payment Model</label>
                 <div className="flex gap-4">
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, paymentType: 'one-time' })}
                     className={`flex-1 p-5 rounded-2xl font-black text-sm border-2 transition-all ${
                       formData.paymentType === 'one-time'
-                        ? 'bg-emerald-500 text-white border-emerald-500 shadow-lg'
-                        : 'bg-white text-gray-400 border-gray-100 hover:border-emerald-200'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-lg'
+                        : 'bg-white text-gray-400 border-gray-100 hover:border-brand-200'
                     }`}
                   >
                     ONE-TIME PAYMENT
@@ -185,8 +185,8 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
                     onClick={() => setFormData({ ...formData, paymentType: 'monthly' })}
                     className={`flex-1 p-5 rounded-2xl font-black text-sm border-2 transition-all ${
                       formData.paymentType === 'monthly'
-                        ? 'bg-emerald-500 text-white border-emerald-500 shadow-lg'
-                        : 'bg-white text-gray-400 border-gray-100 hover:border-emerald-200'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-lg'
+                        : 'bg-white text-gray-400 border-gray-100 hover:border-brand-200'
                     }`}
                   >
                     MONTHLY SUBSCRIPTION
@@ -195,11 +195,11 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
               </div>
 
               <div className="space-y-2 col-span-full">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-2">Personal Note (Optional)</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-2">Personal Note (Optional)</label>
                 <textarea
                   placeholder="A personal message to be displayed at the top of the proposal..."
                   rows={4}
-                  className="w-full p-5 bg-gray-100 border border-gray-200 focus:border-emerald-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm resize-none italic"
+                  className="w-full p-5 bg-gray-100 border border-gray-200 focus:border-brand-500/50 focus:bg-white rounded-2xl outline-none transition-all font-bold text-gray-900 shadow-sm resize-none italic"
                   value={formData.customNotes}
                   onChange={e => setFormData({ ...formData, customNotes: e.target.value })}
                 />
@@ -217,7 +217,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
                 <div className="flex gap-3 w-full md:w-auto items-center">
                   <div className="relative group/select flex-1 md:w-64">
                     <select 
-                      className="w-full p-4 bg-gray-100 border border-gray-200 focus:border-emerald-500 focus:bg-white rounded-2xl outline-none font-bold text-sm appearance-none cursor-pointer transition-all pr-12 text-gray-900"
+                      className="w-full p-4 bg-gray-100 border border-gray-200 focus:border-brand-500 focus:bg-white rounded-2xl outline-none font-bold text-sm appearance-none cursor-pointer transition-all pr-12 text-gray-900"
                       onChange={(e) => {
                         const val = e.target.value
                         if (!val) return
@@ -258,42 +258,42 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
               </div>
               <div className="grid grid-cols-1 gap-6">
                 {formData.packages?.map((pkg, idx) => (
-                    <div key={idx} className="p-10 bg-white rounded-[3rem] border-2 border-emerald-100/30 flex flex-col md:flex-row gap-8 relative shadow-xl shadow-emerald-500/5 animate-in zoom-in-95">
+                    <div key={idx} className="p-10 bg-white rounded-[3rem] border-2 border-brand-100/30 flex flex-col md:flex-row gap-8 relative shadow-xl shadow-brand-500/5 animate-in zoom-in-95">
                       <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6">
 
                       <div className="col-span-1 md:col-span-3 space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">Package Name</label>
+                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">Package Name</label>
                         <input
                           placeholder="Package Name"
-                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-xl focus:bg-white focus:border-emerald-500 transition-all shadow-inner"
+                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-xl focus:bg-white focus:border-brand-500 transition-all shadow-inner"
                           value={pkg.name}
                           onChange={e => updateArrayField('packages', idx, { name: e.target.value })}
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">One-Time Fee</label>
+                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">One-Time Fee</label>
                         <input
                           placeholder="$0"
-                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 focus:bg-white focus:border-emerald-500 transition-all shadow-inner"
+                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 focus:bg-white focus:border-brand-500 transition-all shadow-inner"
                           value={pkg.oneTime}
                           onChange={e => updateArrayField('packages', idx, { oneTime: e.target.value })}
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">Monthly Fee</label>
+                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">Monthly Fee</label>
                         <input
                           placeholder="$0"
-                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 focus:bg-white focus:border-emerald-500 transition-all shadow-inner"
+                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 focus:bg-white focus:border-brand-500 transition-all shadow-inner"
                           value={pkg.monthly}
                           onChange={e => updateArrayField('packages', idx, { monthly: e.target.value })}
                         />
                       </div>
                       <div className="col-span-1 md:col-span-3 space-y-2">
-                         <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">Full Service Scope</label>
+                         <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">Full Service Scope</label>
                          <textarea
                           placeholder="Detailed description of what's included..."
                           rows={4}
-                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-sm italic focus:bg-white focus:border-emerald-500 transition-all shadow-inner resize-none"
+                          className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-sm italic focus:bg-white focus:border-brand-500 transition-all shadow-inner resize-none"
                           value={pkg.description}
                           onChange={e => updateArrayField('packages', idx, { description: e.target.value })}
                         />
@@ -315,7 +315,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
                 <div className="flex gap-3 w-full md:w-auto items-center">
                   <div className="relative group/select flex-1 md:w-64">
                     <select 
-                      className="w-full p-4 bg-gray-100 border border-gray-200 focus:border-emerald-500 focus:bg-white rounded-2xl outline-none font-bold text-sm appearance-none cursor-pointer transition-all pr-12 text-gray-900"
+                      className="w-full p-4 bg-gray-100 border border-gray-200 focus:border-brand-500 focus:bg-white rounded-2xl outline-none font-bold text-sm appearance-none cursor-pointer transition-all pr-12 text-gray-900"
                       onChange={(e) => {
                         const val = e.target.value
                         if (!val) return
@@ -347,33 +347,33 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
               </div>
               <div className="grid grid-cols-1 gap-6">
                  {formData.maintenanceTiers?.map((tier, idx) => (
-                    <div key={idx} className="p-10 bg-white rounded-[3rem] border-2 border-emerald-100/30 flex flex-col md:flex-row gap-8 relative shadow-xl shadow-emerald-500/5 animate-in zoom-in-95">
+                    <div key={idx} className="p-10 bg-white rounded-[3rem] border-2 border-brand-100/30 flex flex-col md:flex-row gap-8 relative shadow-xl shadow-brand-500/5 animate-in zoom-in-95">
                        <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
 
                        <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">Tier Name</label>
+                          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">Tier Name</label>
                           <input
                             placeholder="Tier Name"
-                            className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-xl focus:bg-white focus:border-emerald-500 transition-all shadow-inner"
+                            className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-xl focus:bg-white focus:border-brand-500 transition-all shadow-inner"
                             value={tier.name}
                             onChange={e => updateArrayField('maintenanceTiers', idx, { name: e.target.value })}
                           />
                        </div>
                        <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">Pricing Plan</label>
+                          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">Pricing Plan</label>
                           <input
                             placeholder="Price"
-                            className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 focus:bg-white focus:border-emerald-500 transition-all shadow-inner"
+                            className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 focus:bg-white focus:border-brand-500 transition-all shadow-inner"
                             value={tier.price}
                             onChange={e => updateArrayField('maintenanceTiers', idx, { price: e.target.value })}
                           />
                        </div>
                         <div className="col-span-full space-y-2">
-                           <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 ml-1">Key Deliverables (Inclusions)</label>
+                           <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 ml-1">Key Deliverables (Inclusions)</label>
                            <textarea
                             placeholder="What does it include? (e.g. Backups, 2 updates ...)"
                             rows={3}
-                            className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-sm italic focus:bg-white focus:border-emerald-500 transition-all shadow-inner resize-none"
+                            className="w-full p-5 bg-gray-100 border border-gray-200 rounded-2xl outline-none font-bold text-gray-900 text-sm italic focus:bg-white focus:border-brand-500 transition-all shadow-inner resize-none"
                             value={tier.includes}
                             onChange={e => updateArrayField('maintenanceTiers', idx, { includes: e.target.value })}
                           />
@@ -395,7 +395,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
                 <div className="flex gap-3 w-full md:w-auto">
                    <div className="relative group/select flex-1 md:w-64">
                       <select 
-                        className="w-full p-3 bg-gray-100 border border-gray-200 rounded-xl outline-none font-bold text-xs appearance-none cursor-pointer focus:border-emerald-500 transition-all pr-10 text-gray-900"
+                        className="w-full p-3 bg-gray-100 border border-gray-200 rounded-xl outline-none font-bold text-xs appearance-none cursor-pointer focus:border-brand-500 transition-all pr-10 text-gray-900"
                         onChange={(e) => {
                           const val = e.target.value
                           if (!val) return
@@ -425,7 +425,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
                         feats.push('New Custom Feature')
                         setFormData({ ...formData, features: feats })
                       }}
-                      className="p-3 bg-emerald-50 text-emerald-500 rounded-xl hover:bg-emerald-500 hover:text-white transition-all shadow-sm flex items-center gap-2 whitespace-nowrap text-xs font-black uppercase"
+                      className="p-3 bg-brand-50 text-brand-500 rounded-xl hover:bg-brand-500 hover:text-white transition-all shadow-sm flex items-center gap-2 whitespace-nowrap text-xs font-black uppercase"
                     >
                       <Plus className="w-4 h-4" />
                       Add Custom
@@ -436,7 +436,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
                  {formData.features?.map((feat, idx) => (
                     <div key={idx} className="flex gap-3 group/item">
                        <input
-                        className="flex-1 p-4 bg-gray-50 border border-transparent focus:border-emerald-500/30 focus:bg-white rounded-xl outline-none font-bold text-gray-700 transition-all text-sm"
+                        className="flex-1 p-4 bg-gray-50 border border-transparent focus:border-brand-500/30 focus:bg-white rounded-xl outline-none font-bold text-gray-700 transition-all text-sm"
                         value={feat}
                         onChange={e => {
                           const feats = [...formData.features!]
@@ -460,7 +460,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
 
         {/* Action Footer */}
         <div className="p-8 md:p-12 border-t border-gray-50 flex flex-col md:flex-row gap-6 items-center justify-between bg-white">
-           <div className="flex items-center gap-3 text-emerald-600">
+           <div className="flex items-center gap-3 text-brand-600">
               <ShieldCheck className="w-6 h-6" />
               <p className="text-sm font-black uppercase tracking-widest">Premium Workflow Mode</p>
            </div>
@@ -476,7 +476,7 @@ export default function ProposalForm({ initialData, onClose, onSuccess }: Propos
               <button 
                 onClick={handleSubmit}
                 disabled={loading}
-                className="flex-1 md:flex-none flex items-center justify-center gap-4 px-12 py-5 bg-emerald-500 text-white rounded-[2rem] font-black text-lg hover:bg-emerald-600 transition-all shadow-xl shadow-emerald-500/25 active:scale-95 disabled:opacity-50"
+                className="flex-1 md:flex-none flex items-center justify-center gap-4 px-12 py-5 bg-brand-500 text-white rounded-[2rem] font-black text-lg hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/25 active:scale-95 disabled:opacity-50"
               >
                 {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : <Check className="w-6 h-6" />}
                 {initialData ? 'Update Proposal' : 'Launch Proposal'}

@@ -11,7 +11,7 @@ export default function Services() {
       icon: <Code2 className="w-10 h-10" />,
       title: t.services.items.webDev.title,
       description: t.services.items.webDev.description,
-      color: 'bg-emerald-50 text-emerald-600 shadow-emerald-100/50'
+      color: 'bg-brand-50 text-brand-600 shadow-brand-100/50'
     },
     {
       icon: <Smartphone className="w-10 h-10" />,
@@ -49,7 +49,7 @@ export default function Services() {
     <section id="services" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="mb-20 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 text-sm font-bold tracking-wide uppercase mb-6 shadow-sm shadow-emerald-200/50">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 text-brand-600 text-sm font-bold tracking-wide uppercase mb-6 shadow-sm shadow-brand-200/50">
             <Sparkles className="w-4 h-4" />
             {t.services.tag}
           </div>
@@ -65,12 +65,12 @@ export default function Services() {
           {services.map((service, index) => (
             <div
               key={index}
-              className="group p-10 bg-white rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-500 flex flex-col items-center text-center"
+              className="group p-10 bg-white rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-brand-500/5 transition-all duration-500 flex flex-col items-center text-center"
             >
               <div className={`w-20 h-20 rounded-3xl flex items-center justify-center mb-8 shadow-inner transition-transform group-hover:scale-110 duration-500 ${service.color}`}>
                 {service.icon}
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 transition-colors group-hover:text-emerald-600">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4 transition-colors group-hover:text-brand-600">
                 {service.title}
               </h3>
               <p className="text-gray-500 leading-relaxed font-medium">
