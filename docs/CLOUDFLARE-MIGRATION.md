@@ -12,7 +12,7 @@ The application is a static Next.js export with Firebase Auth, Firestore, Storag
 - [ ] Confirm the Firebase Auth providers are enabled. Add the exact preview host and both production hostnames to Authentication → Settings → Authorized domains. The app now uses the Firebase-hosted auth domain by default (override at build time only if a working custom auth handler is configured). Verify Google popup and password login on mobile/desktop.
 - [ ] Confirm `contacts` and `mail` data shapes, extension collection name, SMTP sender and actual receiving mailbox. The new form requires a single Firestore batch and the proposed rules require matching document IDs. Coordinate rules and application rollout; the old form is not compatible with the new rules.
 - [ ] Run the Firestore emulator regression suite with Java 21 and `npm run test:rules` (demo project, never production).
-- [ ] Verify Firebase App Check in monitoring mode, configure a supported web provider and enforce only after preview tests. The fixed-recipient rules reduce abuse impact but do not rate-limit public writes. Add server-side rate limiting / bot protection before treating the form as hardened against spam.
+- [ ] Verify Firebase App Check in monitoring mode, register reCAPTCHA Enterprise for the actual preview and production domains, set the public `NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY` build variable, and enforce only after preview tests. The fixed-recipient rules reduce abuse impact but do not rate-limit public writes. Add server-side rate limiting / bot protection before treating the form as hardened against spam.
 - [ ] Audit existing proposal records. Drafts are no longer public. Published links are bearer links containing client details; do not distribute widely. Move confidential proposals to authenticated, recipient-scoped access in a future phase. Existing draft links may need deliberate republishing.
 - [ ] Verify all existing Storage objects use the proposed `projects/` and `profile/` paths before activating the rules. Public media only; uploads require admin claims and valid content type/size.
 - [ ] Back up application data and choose a coordinated maintenance window. Review all unrelated Firebase apps using the same project before deploying shared rules.
@@ -32,6 +32,7 @@ Rules deployment, after the above checklist and explicit approval, must target t
 | Build command | npm run build |
 | Output directory | out |
 | Environment variable | NODE_VERSION=22 |
+| App Check public key (after setup) | NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY |
 
 No Wrangler deploy command and no Next server are needed for Pages. The inactive Next.js email POST route was removed; Firebase email extension remains the chosen delivery path. Cloudflare applies the exported `_headers` file. Source code is not a substitute for production configuration.
 

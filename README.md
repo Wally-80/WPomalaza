@@ -117,12 +117,12 @@ See [Cloudflare migration and release checklist](docs/CLOUDFLARE-MIGRATION.md) f
 - Draft proposals and proposal collection listing are restricted to administrators; published links are bearer links, not independently authenticated client sessions.
 - Public contact submissions use bounded fields and an atomic, fixed-recipient email queue write.
 - Private routes are not cached by the service worker.
-- Firebase App Check / abuse protection and production rules verification are release prerequisites, not claims of currently deployed protection.
+- Optional Firebase App Check integration is ready for configuration with a reCAPTCHA Enterprise site key. Enforcement, abuse protection and production rules verification remain release prerequisites.
 
 ## Roadmap
 
 - [x] Static export migration implementation
-- [x] Stable Next.js and React dependency update
+- [x] Stable Next.js, React and Firebase dependency updates
 - [x] Modern repository documentation and PWA asset corrections
 - [ ] Test and deploy authorization rules, claims and email integration in Firebase
 - [ ] Validate Cloudflare preview, mobile login and PWA upgrades
