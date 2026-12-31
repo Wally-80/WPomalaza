@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "verify:export": "node scripts/verify-export.mjs",
-    "test:rules": "npx --yes firebase-tools@14.27.0 emulators:exec --project demo-wpomalaza --only firestore \"node --test tests/firestore.rules.test.mjs\""
+    "test:rules": "npx --yes firebase-tools@14.27.0 emulators:exec --project demo-wpomalaza --only firestore,storage \"node --test tests/firestore.rules.test.mjs tests/storage.rules.test.mjs\""
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.81.1",
