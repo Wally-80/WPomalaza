@@ -42,22 +42,41 @@ export default function ProposalManager() {
     }
   }
 
-  const copyLink = (id: string) => {
-    const link = `${window.location.origin}/proposal?id=${id}`
-    navigator.clipboard.writeText(link)
+  const publishIfDraft = async (proposal: Proposal) => {
+    if (!proposal.id) throw new Error('Missing proposal ID')
+    if (proposal.status === 'draft') await updateProposal(proposal.id, { status: 'sent' })
+  }
+
+  const copyLink = async (proposal: Proposal) => {
+    try {
+      await publishIfDraft(proposal)
+      const link = `${window.location.origin}/proposal/?id=${encodeURIComponent(proposal.id!)}`
+      await navigator.clipboard.writeText(link)
+    } catch {
+      setStatus({ type: 'error', message: 'Could not publish or copy proposal link.' })
+      return
+    }
     setStatus({ type: 'success', message: 'Proposal link copied to clipboard!' })
     setTimeout(() => setStatus({ type: '', message: '' }), 3000)
   }
 
   const shareProposalEmail = (proposal: Proposal) => {
-    const link = `${window.location.origin}/proposal?id=${proposal.id}`
+    if (proposal.status === 'draft') {
+      setStatus({ type: 'error', message: 'Copy the share link first to publish this draft.' })
+      return
+    }
+    const link = `${window.location.origin}/proposal/?id=${proposal.id}`
     const subject = encodeURIComponent(`Digital Service Proposal for ${proposal.companyName}`)
     const body = encodeURIComponent(`Hi ${proposal.clientName},\n\nI have prepared a customized digital service proposal for ${proposal.companyName}. You can review the details, pricing, and confirm your project here:\n\n${link}\n\nBest regards,\nWalter Pomalaza`)
     window.location.href = `mailto:${proposal.email}?subject=${subject}&body=${body}`
   }
 
   const shareWhatsApp = (proposal: Proposal) => {
-    const link = `${window.location.origin}/proposal?id=${proposal.id}`
+    if (proposal.status === 'draft') {
+      setStatus({ type: 'error', message: 'Copy the share link first to publish this draft.' })
+      return
+    }
+    const link = `${window.location.origin}/proposal/?id=${proposal.id}`
     const text = `Hi ${proposal.clientName}, I've prepared a digital service proposal for ${proposal.companyName}. You can review it here: ${link}`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
@@ -195,15 +214,15 @@ export default function ProposalManager() {
 
               <div className="pt-8 border-t border-gray-50 flex items-center gap-3">
                  <a 
-                  href={`/proposal?id=${proposal.id}`}
+                  href={`/proposal/?id=${proposal.id}`}
                   target="_blank"
                   className="flex-1 h-16 bg-gray-50 text-gray-400 rounded-2xl flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all active:scale-95"
                  >
                    <ExternalLink className="w-5 h-5" />
                  </a>
                  <button 
-                  onClick={() => copyLink(proposal.id!)}
-                  title="Copy share link"
+                  onClick={() => copyLink(proposal)}
+                  title={proposal.status === 'draft' ? 'Publish draft and copy share link' : 'Copy share link'}
                   className="flex-1 h-16 bg-gray-50 text-gray-400 rounded-2xl flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all active:scale-95"
                  >
                    <Copy className="w-5 h-5" />
@@ -243,7 +262,7 @@ export default function ProposalManager() {
               
               {/* Live Link Button */}
               <a 
-                href={`/proposal?id=${proposal.id}`} 
+                href={`/proposal/?id=${proposal.id}`}
                 target="_blank"
                 className="mt-6 w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] text-gray-300 hover:text-emerald-500 flex items-center justify-center gap-2 transition-colors border border-dashed border-gray-100 rounded-xl"
               >

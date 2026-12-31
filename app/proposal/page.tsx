@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { getProposal, updateProposal, Proposal } from '@/lib/firebase/proposals'
+import { getProposal, Proposal } from '@/lib/firebase/proposals'
 import { 
   CheckCircle2, Loader2, ArrowRight, ShieldCheck, 
   Clock, Mail, Phone, Building2, User, Landmark,
@@ -10,7 +10,7 @@ import {
   Gem, Award, Sparkles
 } from 'lucide-react'
 import Image from 'next/image'
-import { Timestamp } from 'firebase/firestore'
+import { acceptProposal } from '@/lib/firebase/proposals'
 
 function ProposalContent() {
   const searchParams = useSearchParams()
@@ -27,28 +27,28 @@ function ProposalContent() {
       return
     }
     const fetchProposal = async () => {
-      const data = await getProposal(id as string)
-      if (data) {
+      try {
+        const data = await getProposal(id as string)
         setProposal(data)
-        if (data.status === 'accepted') setAccepted(true)
+        setAccepted(data?.status === 'accepted')
+      } catch {
+        setProposal(null)
+      } finally {
+        setLoading(false)
       }
-      setLoading(false)
     }
     fetchProposal()
   }, [id])
 
   const handleAccept = async () => {
-    if (!signature.trim()) {
+    if (!signature.trim() || signature.trim().length > 120 || !id || proposal?.status !== 'sent') {
       alert('Please enter your full name as a digital signature.')
       return
     }
 
     setSubmitting(true)
     try {
-      await updateProposal(id as string, {
-        status: 'accepted',
-        acceptedAt: Timestamp.now()
-      })
+      await acceptProposal(id, signature.trim())
       setAccepted(true)
     } catch (err) {
       console.error('Error accepting proposal:', err)
@@ -324,7 +324,7 @@ function ProposalContent() {
                               type="text"
                               placeholder="e.g. Johnathan Smith"
                               className="w-full p-6 bg-gray-100 border-2 border-gray-200 rounded-[2.5rem] outline-none font-black text-2xl focus:border-emerald-500 focus:bg-white transition-all text-center italic placeholder:opacity-20 text-gray-900 shadow-inner"
-                              value={signature}
+                              value={signature} maxLength={120}
                               onChange={e => setSignature(e.target.value)}
                            />
                         </div>

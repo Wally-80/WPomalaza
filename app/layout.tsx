@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     siteName: "WPomalaza",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/icon.png",
+        width: 1024,
+        height: 1024,
       },
     ],
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WPomalaza | Professional Portfolio",
     description: "Modern and lightweight professional portfolio for high-end web development.",
-    images: ["/og-image.png"],
+    images: ["/icon.png"],
   },
 };
 

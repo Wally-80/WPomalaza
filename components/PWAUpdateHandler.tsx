@@ -9,53 +9,38 @@ export default function PWAUpdateHandler() {
   const { t } = useLanguage()
 
   useEffect(() => {
-    // Only run on client
-    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return
-
-    const registerServiceWorker = async () => {
-      try {
-        const registration = await navigator.serviceWorker.ready
-        
-        // Check for updates every time the page becomes visible
-        const checkUpdate = () => {
-          if (registration) {
-            registration.update()
-          }
-        }
-        
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') {
-            checkUpdate()
-          }
-        })
-
-        // Listen for the "waiting" service worker (new version available)
-        registration.addEventListener('updatefound', () => {
-          const newWorker = registration.installing
-          if (newWorker) {
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                // New content is available; show the notification
-                setShow(true)
-              }
-            })
-          }
-        })
-
-      } catch (error) {
-        console.error('Service worker registration failed:', error)
-      }
-    }
-
-    registerServiceWorker()
-
-    // Also handle immediate reload when the new SW takes over
+    if (process.env.NODE_ENV === 'development' || !('serviceWorker' in navigator)) return
+    let active = true
+    let registration: ServiceWorkerRegistration | undefined
     let refreshing = false
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const check = () => {
+      if (document.visibilityState === 'visible') void registration?.update().catch(() => {})
+    }
+    const onControllerChange = () => {
       if (refreshing) return
       refreshing = true
       window.location.reload()
-    })
+    }
+    const onUpdate = () => {
+      const worker = registration?.installing
+      worker?.addEventListener('statechange', () => {
+        if (active && worker.state === 'installed' && navigator.serviceWorker.controller) setShow(true)
+      })
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', onControllerChange)
+    document.addEventListener('visibilitychange', check)
+    void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => {
+      if (!active) return
+      registration = reg
+      if (reg.waiting && navigator.serviceWorker.controller) setShow(true)
+      reg.addEventListener('updatefound', onUpdate)
+    }).catch(err => console.error('Service worker registration failed:', err))
+    return () => {
+      active = false
+      document.removeEventListener('visibilitychange', check)
+      navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange)
+      registration?.removeEventListener('updatefound', onUpdate)
+    }
   }, [])
 
   const handleUpdate = () => {

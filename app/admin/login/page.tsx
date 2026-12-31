@@ -5,13 +5,12 @@ import { auth, googleProvider } from '@/lib/firebase/client'
 import { 
   signInWithEmailAndPassword, 
   signInWithPopup, 
-  signInWithRedirect,
-  getRedirectResult,
   onAuthStateChanged,
   sendPasswordResetEmail,
-  GoogleAuthProvider
+  signOut
 } from 'firebase/auth'
 import { useRouter } from 'next/navigation'
+import { isAdmin } from '@/hooks/useAuth'
 import { useEffect } from 'react'
 import Image from 'next/image'
 import { Mail, Lock, LogIn, AlertCircle, CheckCircle2, Chrome, KeyRound, X } from 'lucide-react'
@@ -26,35 +25,26 @@ export default function AdminLogin() {
   const [isResetMode, setIsResetMode] = useState(false)
   const router = useRouter()
 
-  // Handle identity and redirect result for mobile logins
+  // Check the admin claim before showing the dashboard.
   useEffect(() => {
-    // 1. Check if we already have a user (from a previous session or successful redirect)
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        router.push('/admin/dashboard')
-      } else {
-        setIsAuthenticating(false)
+    let active = true
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      try {
+        if (user && await isAdmin(user)) {
+          if (active) router.replace('/admin/dashboard')
+          return
+        }
+        if (user) {
+          await signOut(auth)
+          if (active) setError('This account is not authorized for the admin portal.')
+        }
+      } catch {
+        if (active) setError('Unable to verify admin access. Please sign in again.')
+      } finally {
+        if (active) setIsAuthenticating(false)
       }
     })
-
-    // 2. Explicitly handle the return from a Google Redirect
-    const handleRedirect = async () => {
-      try {
-        const result = await getRedirectResult(auth)
-        if (result) {
-          router.push('/admin/dashboard')
-        }
-      } catch (err: any) {
-        console.error('Redirect login error:', err)
-        if (err.code !== 'auth/popup-closed-by-user') {
-          setError('Google login failed. Please try again.')
-        }
-        setIsAuthenticating(false)
-      }
-    }
-
-    handleRedirect()
-    return () => unsubscribe()
+    return () => { active = false; unsubscribe() }
   }, [router])
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -65,9 +55,9 @@ export default function AdminLogin() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password)
-      router.push('/admin/dashboard')
-    } catch (err: any) {
-      setError(err.code === 'auth/user-not-found' ? 'Admin account not found.' : 'Invalid credentials. Please try again.')
+    } catch {
+      setError('Invalid credentials or sign-in unavailable. Please try again.')
+    } finally {
       setLoading(false)
     }
   }
@@ -76,20 +66,12 @@ export default function AdminLogin() {
     setLoading(true)
     setError('')
     try {
-      // Detect if user is on mobile
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
-      
-      if (isMobile) {
-        // Use redirect for mobile to avoid popup blockers
-        await signInWithRedirect(auth, googleProvider)
-      } else {
-        // Use popup for desktop for better UX
-        await signInWithPopup(auth, googleProvider)
-        router.push('/admin/dashboard')
-      }
+      // Popup flow avoids cross-site redirect storage issues after hosting migration.
+      await signInWithPopup(auth, googleProvider)
     } catch (err: any) {
       console.error('Google login error:', err)
-      setError(`Login failed (${err.code}). Please ensure wpomalaza.com is an authorized domain in Firebase.`)
+      setError(`Login failed (${err.code}). Check Firebase authorized domains and popup permissions.`)
+    } finally {
       setLoading(false)
     }
   }

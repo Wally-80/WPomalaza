@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { db } from '@/lib/firebase/client'
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { collection, doc, writeBatch, serverTimestamp } from 'firebase/firestore'
 import { useLanguage } from '@/context/LanguageContext'
 import { Mail, MessageSquare, User, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 
@@ -19,41 +19,30 @@ export default function Contact() {
     e.preventDefault()
     setStatus('loading')
 
-    if (!formData.name || !formData.email || !formData.message) {
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+    const message = formData.message.trim()
+    if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
+        !message || message.length > 5000) {
       setStatus('error')
       setTimeout(() => setStatus('idle'), 3000)
       return
     }
 
     try {
-      // 1. Save to main contacts collection (for Admin Dashboard)
-      await addDoc(collection(db, 'contacts'), {
-        ...formData,
-        timestamp: serverTimestamp(),
-        read: false
-      })
-
-      // 2. Save to 'mail' collection (Trigger Email extension)
-      // This will automatically trigger an email notification if the extension is installed
-      await addDoc(collection(db, 'mail'), {
-        to: ['contact@wpomalaza.com'], // The recipient email
-        replyTo: formData.email,      // This allows you to just click "Reply" in your email app!
+      // One atomic write: the inbox and email queue cannot diverge.
+      const contact = doc(collection(db, 'contacts'))
+      const batch = writeBatch(db)
+      batch.set(contact, { name, email, message, timestamp: serverTimestamp(), read: false })
+      batch.set(doc(db, 'mail', contact.id), {
+        to: ['contact@wpomalaza.com'],
+        replyTo: email,
         message: {
-          subject: `New Portfolio Message from ${formData.name}`,
-          replyTo: formData.email,    // Also inside message object for extra compatibility
-          text: `You have a new message from your portfolio website.\n\nName: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`,
-          html: `
-            <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
-              <h2 style="color: #10b981;">New Inquiry Received</h2>
-              <p><strong>Name:</strong> ${formData.name}</p>
-              <p><strong>Email:</strong> ${formData.email}</p>
-              <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-              <p><strong>Message:</strong></p>
-              <p style="background: #f9f9f9; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${formData.message}</p>
-            </div>
-          `
+          subject: 'New portfolio inquiry',
+          text: 'Name: ' + name + '\nEmail: ' + email + '\nMessage: ' + message
         }
       })
+      await batch.commit()
 
       setStatus('success')
       setFormData({ name: '', email: '', message: '' })
@@ -105,7 +94,7 @@ export default function Contact() {
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="text"
-                    id="name"
+                    id="name" maxLength={120}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
@@ -119,7 +108,7 @@ export default function Contact() {
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="email"
-                    id="email"
+                    id="email" maxLength={254}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
@@ -132,7 +121,7 @@ export default function Contact() {
                 <div className="relative">
                   <MessageSquare className="absolute left-4 top-6 w-5 h-5 text-gray-400" />
                   <textarea
-                    id="message"
+                    id="message" maxLength={5000}
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
