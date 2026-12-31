@@ -193,7 +193,7 @@ export default function AdminDashboard() {
           <div className="text-3xl font-black text-gray-900 tracking-tighter flex items-center gap-4">
              <div className="relative w-12 h-12 bg-brand-50 rounded-2xl overflow-hidden shadow-sm border border-brand-100/50">
                <Image 
-                src="/icon.png" 
+                src="/icon.png?v=6" 
                 alt="WP Logo" 
                 fill 
                 className="object-cover p-1.5"

@@ -76,7 +76,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3 group mb-6">
               <div className="relative w-8 h-8 bg-brand-50 rounded-lg overflow-hidden border border-brand-100/50 group-hover:shadow-brand-500/10 transition-all">
                 <Image 
-                  src="/icon.png" 
+                  src="/icon.png?v=6" 
                   alt="WP Logo" 
                   fill 
                   className="object-cover p-1"

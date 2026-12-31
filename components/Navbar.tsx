@@ -52,7 +52,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3 group transition-transform active:scale-95">
           <div className="relative w-10 h-10 bg-brand-50 rounded-xl overflow-hidden shadow-sm group-hover:shadow-brand-500/10 transition-all border border-brand-100/50">
             <Image 
-              src="/icon.png" 
+              src="/icon.png?v=6" 
               alt="WP Logo" 
               fill 
               className="object-cover p-1"

@@ -96,7 +96,7 @@ function ProposalContent() {
          <div className="max-w-6xl mx-auto px-6 md:px-12 py-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-4">
                <div className="relative w-12 h-12 bg-gray-900 rounded-2xl overflow-hidden shadow-xl shadow-gray-200">
-                  <Image src="/icon.png" alt="WP" fill className="object-cover p-2" />
+                  <Image src="/icon.png?v=6" alt="WP" fill className="object-cover p-2" />
                </div>
                <div>
                   <h1 className="text-xl font-black text-gray-900 tracking-tighter">WP DIGITAL</h1>
@@ -124,7 +124,7 @@ function ProposalContent() {
                
                <div className="flex-shrink-0 relative">
                   <div className="w-24 h-24 bg-gray-900 rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-200">
-                     <Image src="/icon.png" alt="WP" fill className="object-cover p-3" />
+                     <Image src="/icon.png?v=6" alt="WP" fill className="object-cover p-3" />
                   </div>
                   <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center text-white shadow-lg">
                      <CheckCircle2 className="w-4 h-4" />

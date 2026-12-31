@@ -1,5 +1,5 @@
 /* Public static asset caching only. Never cache proposals, admin pages, or APIs. */
-const CACHE = 'wpomalaza-public-v2';
+const CACHE = 'wpomalaza-public-v3';
 const OFFLINE = '/offline.html';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.add(OFFLINE)));

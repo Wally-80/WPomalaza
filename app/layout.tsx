@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     title: "WPomalaza",
   },
   icons: {
-    icon: "/icon.png?v=5",
-    apple: "/apple-icon.png?v=5",
+    icon: "/icon.png?v=6",
+    apple: "/apple-icon.png?v=6",
   },
   openGraph: {
     title: "WPomalaza | Professional Portfolio",

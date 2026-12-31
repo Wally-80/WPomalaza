@@ -120,7 +120,7 @@ export default function AdminLogin() {
             <div className="absolute inset-0 bg-brand-500/10 rounded-[2.5rem] blur-2xl group-hover:bg-brand-500/20 transition-all duration-700" />
             <div className="relative w-full h-full bg-white rounded-[2.5rem] shadow-xl border border-brand-50 overflow-hidden p-2">
               <Image 
-                src="/icon.png" 
+                src="/icon.png?v=6" 
                 alt="WP Logo" 
                 fill 
                 className="object-cover p-2"
