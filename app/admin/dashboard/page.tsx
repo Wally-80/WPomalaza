@@ -159,7 +159,8 @@ export default function AdminDashboard() {
     setIsFormOpen(true)
   }
 
-  if (authLoading) {
+  // Do not render the dashboard while authorization is pending or denied.
+  if (authLoading || !user) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-brand-500 animate-spin" />
