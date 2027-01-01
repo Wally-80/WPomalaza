@@ -103,7 +103,7 @@ export default function InquiryInbox() {
             <div 
               key={msg.id} 
               onClick={() => markAsRead(msg.id, msg.read)}
-              className={`group bg-white p-8 rounded-[2.5rem] border transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/5 ${
+              className={`group relative bg-white p-8 rounded-[2.5rem] border transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/5 ${
                 !msg.read ? 'border-brand-200 bg-brand-50/10 shadow-sm' : 'border-gray-100 opacity-80 hover:opacity-100'
               }`}
             >
@@ -152,9 +152,9 @@ export default function InquiryInbox() {
               </div>
               
               {!msg.read && (
-                <div className="absolute top-6 left-6 translate-x-[-50%] translate-y-[-50%]">
+                <div className="pointer-events-none absolute top-5 right-5" role="img" aria-label="Unread message">
                    <span className="flex h-4 w-4">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                      <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-4 w-4 bg-brand-500"></span>
                    </span>
                 </div>
