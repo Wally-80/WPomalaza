@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useSyncExternalStore } from 'react'
 import { db } from '@/lib/firebase/client'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { useLanguage } from '@/context/LanguageContext'
@@ -32,9 +32,14 @@ const ICON_MAP: Record<string, any> = {
   Link: Share2
 }
 
+// The static HTML and the first browser render must match across New Year.
+const subscribeToYear = () => () => {}
+const getCurrentYear = () => new Date().getFullYear()
+const getServerYear = () => null
+
 export default function Footer() {
   const { t } = useLanguage()
-  const year = new Date().getFullYear()
+  const year = useSyncExternalStore<number | null>(subscribeToYear, getCurrentYear, getServerYear)
   const [socialLinks, setSocialLinks] = useState<SocialLink[]>([])
 
   useEffect(() => {
@@ -134,7 +139,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-10 border-t border-gray-50 text-sm text-gray-400 font-bold">
-          <p>© {year} Walter Pomalaza — {t.footer.rights}</p>
+          <p>© {year === null ? '' : `${year} `}Walter Pomalaza — {t.footer.rights}</p>
           <p className="flex items-center gap-2 mt-4 md:mt-0">
              {t.footer.builtWith} <Heart className="w-4 h-4 text-brand-500" />
           </p>
