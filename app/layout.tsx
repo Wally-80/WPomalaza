@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     title: "WPomalaza",
   },
   icons: {
-    icon: "/icon.png?v=4",
-    apple: "/apple-icon.png?v=4",
+    icon: "/icon.png?v=6",
+    apple: "/apple-icon.png?v=6",
   },
   openGraph: {
     title: "WPomalaza | Professional Portfolio",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     siteName: "WPomalaza",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/icon.png",
+        width: 1024,
+        height: 1024,
       },
     ],
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WPomalaza | Professional Portfolio",
     description: "Modern and lightweight professional portfolio for high-end web development.",
-    images: ["/og-image.png"],
+    images: ["/icon.png"],
   },
 };
 
@@ -55,7 +55,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#10b981",
+  themeColor: "#245dcb",
 };
 
 export default function RootLayout({

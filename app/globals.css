@@ -5,6 +5,19 @@
   --foreground: #171717;
 }
 
+/* ERD-inspired brand palette: use brand utilities for identity, emerald for success. */
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-400: #3a86ff;
+  --color-brand-500: #245dcb;
+  --color-brand-600: #1b4fae;
+  --color-brand-700: #18438e;
+  --color-brand-900: #0a2540;
+  --color-brand-950: #071a2d;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

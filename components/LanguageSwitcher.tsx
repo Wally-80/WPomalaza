@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
         onClick={() => setLanguage('en')}
         className={`relative z-10 flex-1 px-3 py-1.5 sm:px-4 sm:py-2 transition-all duration-500 ${
           language === 'en'
-            ? 'text-emerald-600'
+            ? 'text-brand-600'
             : 'text-gray-400 hover:text-gray-500'
         }`}
         aria-label="Switch to English"
@@ -33,7 +33,7 @@ export default function LanguageSwitcher() {
         onClick={() => setLanguage('es')}
         className={`relative z-10 flex-1 px-3 py-1.5 sm:px-4 sm:py-2 transition-all duration-500 ${
           language === 'es'
-            ? 'text-emerald-600'
+            ? 'text-brand-600'
             : 'text-gray-400 hover:text-gray-500'
         }`}
         aria-label="Cambiar a Español"

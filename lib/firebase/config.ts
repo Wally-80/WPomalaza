@@ -1,6 +1,6 @@
 export const firebaseConfig = {
   apiKey: "AIzaSyDRzA5IG47jLeYzibvtM4B-ZduO1gXKanA",
-  authDomain: "wpomalaza.com",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "wpomalaza-3a90e.firebaseapp.com",
   projectId: "wpomalaza-3a90e",
   storageBucket: "wpomalaza-3a90e.firebasestorage.app",
   messagingSenderId: "650024330780",

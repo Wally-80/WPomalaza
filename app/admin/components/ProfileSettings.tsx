@@ -164,7 +164,7 @@ export default function ProfileSettings() {
   if (loading) {
     return (
       <div className="flex items-center justify-center p-20">
-        <Loader2 className="w-10 h-10 text-emerald-500 animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-500 animate-spin" />
       </div>
     )
   }
@@ -210,7 +210,7 @@ export default function ProfileSettings() {
             />
             <label 
               htmlFor="avatar-upload"
-              className="absolute -bottom-2 -right-2 p-3 bg-emerald-500 text-white rounded-2xl shadow-lg border-4 border-white cursor-pointer hover:bg-emerald-600 transition-all active:scale-90"
+              className="absolute -bottom-2 -right-2 p-3 bg-brand-500 text-white rounded-2xl shadow-lg border-4 border-white cursor-pointer hover:bg-brand-600 transition-all active:scale-90"
             >
               <Plus className="w-5 h-5" />
             </label>
@@ -233,7 +233,7 @@ export default function ProfileSettings() {
                  type="text" 
                  value={formData.title}
                  onChange={(e) => setFormData({...formData, title: e.target.value})}
-                 className="w-full text-lg font-bold text-emerald-600 border-none bg-transparent h-auto p-0 focus:ring-0 placeholder:text-emerald-100"
+                 className="w-full text-lg font-bold text-brand-600 border-none bg-transparent h-auto p-0 focus:ring-0 placeholder:text-brand-100"
                  placeholder="e.g. Senior Full-Stack Developer"
                />
              </div>
@@ -243,14 +243,14 @@ export default function ProfileSettings() {
         {/* Bio Section */}
         <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-6">
            <div className="flex items-center gap-3 mb-2">
-             <FileText className="w-6 h-6 text-emerald-500" />
+             <FileText className="w-6 h-6 text-brand-500" />
              <h3 className="text-xl font-extrabold text-gray-900">Personal Bio</h3>
            </div>
            <textarea
              value={formData.bio}
              onChange={(e) => setFormData({...formData, bio: e.target.value})}
              rows={6}
-             className="w-full p-6 bg-gray-50 border-none rounded-3xl focus:ring-2 focus:ring-emerald-500 text-gray-700 font-medium leading-relaxed transition-all"
+             className="w-full p-6 bg-gray-50 border-none rounded-3xl focus:ring-2 focus:ring-brand-500 text-gray-700 font-medium leading-relaxed transition-all"
              placeholder="Tell the world about your journey and expertise..."
            />
         </div>
@@ -258,7 +258,7 @@ export default function ProfileSettings() {
         {/* Admin Portal Branding */}
         <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
            <div className="flex items-center gap-3 mb-2">
-             <LayoutGrid className="w-6 h-6 text-emerald-500" />
+             <LayoutGrid className="w-6 h-6 text-brand-500" />
              <h3 className="text-xl font-extrabold text-gray-900">System Branding</h3>
            </div>
            
@@ -269,7 +269,7 @@ export default function ProfileSettings() {
                   type="text" 
                   value={formData.portal_title}
                   onChange={(e) => setFormData({...formData, portal_title: e.target.value})}
-                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-black transition-all"
+                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-black transition-all"
                   placeholder="e.g. Admin Portal"
                 />
               </div>
@@ -279,7 +279,7 @@ export default function ProfileSettings() {
                   type="text" 
                   value={formData.portal_subtitle}
                   onChange={(e) => setFormData({...formData, portal_subtitle: e.target.value})}
-                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-emerald-600 font-extrabold transition-all"
+                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-brand-600 font-extrabold transition-all"
                   placeholder="e.g. Premium Identity v2.0"
                 />
               </div>
@@ -289,7 +289,7 @@ export default function ProfileSettings() {
         {/* Home Hero Content */}
         <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
            <div className="flex items-center gap-3 mb-2">
-             <LayoutDashboard className="w-6 h-6 text-emerald-500" />
+             <LayoutDashboard className="w-6 h-6 text-brand-500" />
              <h3 className="text-xl font-extrabold text-gray-900">Home Hero Content</h3>
            </div>
            
@@ -300,7 +300,7 @@ export default function ProfileSettings() {
                   type="text" 
                   value={formData.hero_welcome}
                   onChange={(e) => setFormData({...formData, hero_welcome: e.target.value})}
-                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-black transition-all"
+                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-black transition-all"
                   placeholder="e.g. Welcome to my world (Leave empty for default)"
                 />
               </div>
@@ -310,7 +310,7 @@ export default function ProfileSettings() {
                   value={formData.hero_tagline}
                   onChange={(e) => setFormData({...formData, hero_tagline: e.target.value})}
                   rows={3}
-                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-bold leading-relaxed transition-all"
+                  className="w-full p-5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-bold leading-relaxed transition-all"
                   placeholder="e.g. I'm Walter Pomalaza, a professional Innovator Designer (Leave empty for default)"
                 />
                 <p className="text-[10px] text-gray-400 italic pl-1 font-medium">This text overrides the main introduction on your homepage.</p>
@@ -322,13 +322,13 @@ export default function ProfileSettings() {
         <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-8">
            <div className="flex items-center justify-between gap-3 mb-2">
              <div className="flex items-center gap-3">
-               <Globe className="w-6 h-6 text-emerald-500" />
+               <Globe className="w-6 h-6 text-brand-500" />
                <h3 className="text-xl font-extrabold text-gray-900">Social Connectivity</h3>
              </div>
              <button
                type="button"
                onClick={addSocial}
-               className="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-600 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-emerald-500 hover:text-white transition-all shadow-sm"
+               className="flex items-center gap-2 px-4 py-2 bg-brand-50 text-brand-600 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-brand-500 hover:text-white transition-all shadow-sm"
              >
                <Plus className="w-4 h-4" />
                Add New Platform
@@ -353,7 +353,7 @@ export default function ProfileSettings() {
                       <select
                         value={social.icon}
                         onChange={(e) => updateSocial(social.id, { icon: e.target.value, name: e.target.value })}
-                        className="appearance-none bg-emerald-500 text-transparent w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-emerald-600 transition-all text-center focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                        className="appearance-none bg-brand-500 text-transparent w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-brand-600 transition-all text-center focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
                       >
                         {AVAILABLE_ICONS.map(i => (
                           <option key={i.name} value={i.name} className="text-gray-900">{i.name}</option>
@@ -376,7 +376,7 @@ export default function ProfileSettings() {
                         type="text"
                         value={social.url}
                         onChange={(e) => updateSocial(social.id, { url: e.target.value })}
-                        className="w-full bg-transparent border-none p-0 text-xs font-medium text-emerald-600 focus:ring-0 placeholder:text-emerald-200"
+                        className="w-full bg-transparent border-none p-0 text-xs font-medium text-brand-600 focus:ring-0 placeholder:text-brand-200"
                         placeholder="https://yourlink.com or email@example.com"
                       />
                     </div>
@@ -405,7 +405,7 @@ export default function ProfileSettings() {
                     <a 
                       href={social.url} 
                       target="_blank" 
-                      className="p-3 bg-gray-50 text-gray-400 rounded-xl hover:bg-emerald-500 hover:text-white transition-all shadow-sm"
+                      className="p-3 bg-gray-50 text-gray-400 rounded-xl hover:bg-brand-500 hover:text-white transition-all shadow-sm"
                     >
                       <ExternalLink className="w-5 h-5" />
                     </a>
@@ -422,7 +422,7 @@ export default function ProfileSettings() {
              disabled={saving}
              className="flex items-center gap-3 px-12 py-5 bg-gray-900 text-white rounded-3xl font-black text-lg shadow-2xl shadow-gray-900/20 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
            >
-             {saving ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6 text-emerald-400" />}
+             {saving ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6 text-brand-400" />}
              Publish Changes
            </button>
         </div>

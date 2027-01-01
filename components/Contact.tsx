@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { db } from '@/lib/firebase/client'
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { collection, doc, writeBatch, serverTimestamp } from 'firebase/firestore'
 import { useLanguage } from '@/context/LanguageContext'
 import { Mail, MessageSquare, User, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 
@@ -19,41 +19,30 @@ export default function Contact() {
     e.preventDefault()
     setStatus('loading')
 
-    if (!formData.name || !formData.email || !formData.message) {
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+    const message = formData.message.trim()
+    if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
+        !message || message.length > 5000) {
       setStatus('error')
       setTimeout(() => setStatus('idle'), 3000)
       return
     }
 
     try {
-      // 1. Save to main contacts collection (for Admin Dashboard)
-      await addDoc(collection(db, 'contacts'), {
-        ...formData,
-        timestamp: serverTimestamp(),
-        read: false
-      })
-
-      // 2. Save to 'mail' collection (Trigger Email extension)
-      // This will automatically trigger an email notification if the extension is installed
-      await addDoc(collection(db, 'mail'), {
-        to: ['contact@wpomalaza.com'], // The recipient email
-        replyTo: formData.email,      // This allows you to just click "Reply" in your email app!
+      // One atomic write: the inbox and email queue cannot diverge.
+      const contact = doc(collection(db, 'contacts'))
+      const batch = writeBatch(db)
+      batch.set(contact, { name, email, message, timestamp: serverTimestamp(), read: false })
+      batch.set(doc(db, 'mail', contact.id), {
+        to: ['contact@wpomalaza.com'],
+        replyTo: email,
         message: {
-          subject: `New Portfolio Message from ${formData.name}`,
-          replyTo: formData.email,    // Also inside message object for extra compatibility
-          text: `You have a new message from your portfolio website.\n\nName: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`,
-          html: `
-            <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
-              <h2 style="color: #10b981;">New Inquiry Received</h2>
-              <p><strong>Name:</strong> ${formData.name}</p>
-              <p><strong>Email:</strong> ${formData.email}</p>
-              <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-              <p><strong>Message:</strong></p>
-              <p style="background: #f9f9f9; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${formData.message}</p>
-            </div>
-          `
+          subject: 'New portfolio inquiry',
+          text: 'Name: ' + name + '\nEmail: ' + email + '\nMessage: ' + message
         }
       })
+      await batch.commit()
 
       setStatus('success')
       setFormData({ name: '', email: '', message: '' })
@@ -71,12 +60,12 @@ export default function Contact() {
         <div className="flex flex-col lg:flex-row gap-16 lg:items-start">
           {/* Info Side */}
           <div className="lg:w-1/2">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 text-sm font-bold tracking-wide uppercase mb-6 shadow-sm shadow-emerald-200/50">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 text-brand-600 text-sm font-bold tracking-wide uppercase mb-6 shadow-sm shadow-brand-200/50">
               <Mail className="w-4 h-4" />
               {t.contact.tag}
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
-              {t.contact.mainTitle} <span className="text-emerald-500">{t.contact.mainTitleHighlight}</span>
+              {t.contact.mainTitle} <span className="text-brand-500">{t.contact.mainTitleHighlight}</span>
             </h2>
             <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-lg">
               {t.contact.subtitle}
@@ -84,12 +73,12 @@ export default function Contact() {
 
             <div className="space-y-6">
               <div className="flex items-center gap-4 group cursor-default">
-                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-emerald-500 shadow-sm group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-brand-500 shadow-sm group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">{t.contact.info.email.title}</p>
-                  <a href={`mailto:${t.contact.info.email.value}`} className="text-lg font-bold text-gray-900 hover:text-emerald-500 transition-colors">
+                  <a href={`mailto:${t.contact.info.email.value}`} className="text-lg font-bold text-gray-900 hover:text-brand-500 transition-colors">
                     {t.contact.info.email.value}
                   </a>
                 </div>
@@ -105,10 +94,10 @@ export default function Contact() {
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="text"
-                    id="name"
+                    id="name" maxLength={120}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
+                    className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-medium transition-all"
                     placeholder={t.contact.form.name}
                     required
                     suppressHydrationWarning
@@ -119,10 +108,10 @@ export default function Contact() {
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="email"
-                    id="email"
+                    id="email" maxLength={254}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
+                    className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-medium transition-all"
                     placeholder={t.contact.form.email}
                     required
                     suppressHydrationWarning
@@ -132,11 +121,11 @@ export default function Contact() {
                 <div className="relative">
                   <MessageSquare className="absolute left-4 top-6 w-5 h-5 text-gray-400" />
                   <textarea
-                    id="message"
+                    id="message" maxLength={5000}
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all resize-none"
+                    className="w-full pl-12 pr-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-medium transition-all resize-none"
                     placeholder={t.contact.form.message}
                     required
                   />
@@ -148,7 +137,7 @@ export default function Contact() {
                   className={`w-full flex items-center justify-center gap-3 py-5 rounded-2xl font-bold text-lg transition-all shadow-lg active:scale-95 ${
                     status === 'loading' 
                       ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-emerald-500 text-white shadow-emerald-500/20 hover:bg-emerald-600 hover:shadow-emerald-500/40'
+                      : 'bg-brand-500 text-white shadow-brand-500/20 hover:bg-brand-600 hover:shadow-brand-500/40'
                   }`}
                   suppressHydrationWarning
                 >

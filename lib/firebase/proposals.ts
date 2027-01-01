@@ -43,6 +43,7 @@ export interface Proposal {
   status: 'draft' | 'sent' | 'accepted';
   createdAt: Timestamp;
   acceptedAt?: Timestamp;
+  acceptedSignature?: string;
   customNotes?: string;
   
   // Pricing Content
@@ -132,5 +133,14 @@ export const subscribeToProposals = (callback: (proposals: Proposal[]) => void) 
   return onSnapshot(q, (snap) => {
     const proposals = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Proposal));
     callback(proposals);
+  });
+};
+
+
+export const acceptProposal = async (id: string, signature: string) => {
+  await updateDoc(doc(db, COLLECTION_NAME, id), {
+    status: 'accepted',
+    acceptedAt: serverTimestamp(),
+    acceptedSignature: signature
   });
 };

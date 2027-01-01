@@ -42,22 +42,41 @@ export default function ProposalManager() {
     }
   }
 
-  const copyLink = (id: string) => {
-    const link = `${window.location.origin}/proposal?id=${id}`
-    navigator.clipboard.writeText(link)
+  const publishIfDraft = async (proposal: Proposal) => {
+    if (!proposal.id) throw new Error('Missing proposal ID')
+    if (proposal.status === 'draft') await updateProposal(proposal.id, { status: 'sent' })
+  }
+
+  const copyLink = async (proposal: Proposal) => {
+    try {
+      await publishIfDraft(proposal)
+      const link = `${window.location.origin}/proposal/?id=${encodeURIComponent(proposal.id!)}`
+      await navigator.clipboard.writeText(link)
+    } catch {
+      setStatus({ type: 'error', message: 'Could not publish or copy proposal link.' })
+      return
+    }
     setStatus({ type: 'success', message: 'Proposal link copied to clipboard!' })
     setTimeout(() => setStatus({ type: '', message: '' }), 3000)
   }
 
   const shareProposalEmail = (proposal: Proposal) => {
-    const link = `${window.location.origin}/proposal?id=${proposal.id}`
+    if (proposal.status === 'draft') {
+      setStatus({ type: 'error', message: 'Copy the share link first to publish this draft.' })
+      return
+    }
+    const link = `${window.location.origin}/proposal/?id=${proposal.id}`
     const subject = encodeURIComponent(`Digital Service Proposal for ${proposal.companyName}`)
     const body = encodeURIComponent(`Hi ${proposal.clientName},\n\nI have prepared a customized digital service proposal for ${proposal.companyName}. You can review the details, pricing, and confirm your project here:\n\n${link}\n\nBest regards,\nWalter Pomalaza`)
     window.location.href = `mailto:${proposal.email}?subject=${subject}&body=${body}`
   }
 
   const shareWhatsApp = (proposal: Proposal) => {
-    const link = `${window.location.origin}/proposal?id=${proposal.id}`
+    if (proposal.status === 'draft') {
+      setStatus({ type: 'error', message: 'Copy the share link first to publish this draft.' })
+      return
+    }
+    const link = `${window.location.origin}/proposal/?id=${proposal.id}`
     const text = `Hi ${proposal.clientName}, I've prepared a digital service proposal for ${proposal.companyName}. You can review it here: ${link}`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
@@ -72,7 +91,7 @@ export default function ProposalManager() {
   if (loading) {
     return (
       <div className="flex items-center justify-center p-20">
-        <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
+        <Loader2 className="w-12 h-12 text-brand-500 animate-spin" />
       </div>
     )
   }
@@ -88,11 +107,11 @@ export default function ProposalManager() {
         
         <div className="flex flex-wrap gap-4 w-full xl:w-auto">
           <div className="relative flex-1 xl:w-80 group">
-            <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300 group-focus-within:text-emerald-500 transition-colors" />
+            <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300 group-focus-within:text-brand-500 transition-colors" />
             <input 
               type="text"
               placeholder="Search clients..."
-              className="w-full pl-16 pr-6 py-5 bg-white border border-gray-100 rounded-[2rem] outline-none font-bold text-gray-900 shadow-sm focus:border-emerald-500/50 transition-all"
+              className="w-full pl-16 pr-6 py-5 bg-white border border-gray-100 rounded-[2rem] outline-none font-bold text-gray-900 shadow-sm focus:border-brand-500/50 transition-all"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
             />
@@ -103,7 +122,7 @@ export default function ProposalManager() {
               setEditingProposal(undefined)
               setIsFormOpen(true)
             }}
-            className="flex items-center gap-4 px-10 py-5 bg-gray-900 text-white rounded-[2rem] font-black text-lg hover:bg-emerald-600 transition-all shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-emerald-500/20 active:scale-95"
+            className="flex items-center gap-4 px-10 py-5 bg-gray-900 text-white rounded-[2rem] font-black text-lg hover:bg-brand-600 transition-all shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-brand-500/20 active:scale-95"
           >
             <Plus className="w-6 h-6" />
             New Proposal
@@ -119,7 +138,7 @@ export default function ProposalManager() {
             onClick={() => setFilter(tab)}
             className={`px-8 py-3 rounded-[1.5rem] text-sm font-black uppercase tracking-widest transition-all ${
               filter === tab 
-                ? 'bg-white text-emerald-600 shadow-md' 
+                ? 'bg-white text-brand-600 shadow-md' 
                 : 'text-gray-400 hover:text-gray-600'
             }`}
           >
@@ -150,7 +169,7 @@ export default function ProposalManager() {
           {filteredProposals.map((proposal) => (
             <div 
               key={proposal.id}
-              className="group bg-white rounded-[3.5rem] border border-gray-100 hover:border-emerald-100 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-700 flex flex-col relative p-10"
+              className="group bg-white rounded-[3.5rem] border border-gray-100 hover:border-brand-100 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-brand-500/5 transition-all duration-700 flex flex-col relative p-10"
             >
               {/* Status Badge */}
               <div className="absolute top-8 right-8">
@@ -169,11 +188,11 @@ export default function ProposalManager() {
               </div>
 
               <div className="mb-10">
-                <div className="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-500">
-                  <User className="w-8 h-8 text-gray-300 group-hover:text-emerald-500 transition-colors" />
+                <div className="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-brand-50 transition-all duration-500">
+                  <User className="w-8 h-8 text-gray-300 group-hover:text-brand-500 transition-colors" />
                 </div>
                 <h3 className="text-2xl font-black text-gray-900 mb-2 leading-tight pr-12">{proposal.clientName}</h3>
-                <p className="text-emerald-600 font-black text-sm uppercase tracking-widest">{proposal.companyName}</p>
+                <p className="text-brand-600 font-black text-sm uppercase tracking-widest">{proposal.companyName}</p>
               </div>
 
               <div className="space-y-4 mb-10 flex-1">
@@ -182,7 +201,7 @@ export default function ProposalManager() {
                     <span>Created: {proposal.createdAt?.toDate().toLocaleDateString()}</span>
                  </div>
                  {proposal.acceptedAt && (
-                   <div className="flex items-center gap-4 text-emerald-600 text-sm font-bold">
+                   <div className="flex items-center gap-4 text-brand-600 text-sm font-bold">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Accepted: {proposal.acceptedAt.toDate().toLocaleDateString()}</span>
                    </div>
@@ -195,23 +214,23 @@ export default function ProposalManager() {
 
               <div className="pt-8 border-t border-gray-50 flex items-center gap-3">
                  <a 
-                  href={`/proposal?id=${proposal.id}`}
+                  href={`/proposal/?id=${proposal.id}`}
                   target="_blank"
                   className="flex-1 h-16 bg-gray-50 text-gray-400 rounded-2xl flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all active:scale-95"
                  >
                    <ExternalLink className="w-5 h-5" />
                  </a>
                  <button 
-                  onClick={() => copyLink(proposal.id!)}
-                  title="Copy share link"
-                  className="flex-1 h-16 bg-gray-50 text-gray-400 rounded-2xl flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all active:scale-95"
+                  onClick={() => copyLink(proposal)}
+                  title={proposal.status === 'draft' ? 'Publish draft and copy share link' : 'Copy share link'}
+                  className="flex-1 h-16 bg-gray-50 text-gray-400 rounded-2xl flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all active:scale-95"
                  >
                    <Copy className="w-5 h-5" />
                  </button>
                  <button 
                   onClick={() => shareWhatsApp(proposal)}
                   title="Share via WhatsApp"
-                  className="flex-1 h-16 bg-emerald-50 text-emerald-500 rounded-2xl flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all active:scale-95"
+                  className="flex-1 h-16 bg-brand-50 text-brand-500 rounded-2xl flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all active:scale-95"
                  >
                    <MessageCircle className="w-5 h-5" />
                  </button>
@@ -228,7 +247,7 @@ export default function ProposalManager() {
                     setIsFormOpen(true)
                   }}
                   title="Edit Proposal"
-                  className="flex-1 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center hover:bg-emerald-600 transition-all active:scale-95 shadow-md"
+                  className="flex-1 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center hover:bg-brand-600 transition-all active:scale-95 shadow-md"
                  >
                    <Edit2 className="w-5 h-5" />
                  </button>
@@ -243,9 +262,9 @@ export default function ProposalManager() {
               
               {/* Live Link Button */}
               <a 
-                href={`/proposal?id=${proposal.id}`} 
+                href={`/proposal/?id=${proposal.id}`}
                 target="_blank"
-                className="mt-6 w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] text-gray-300 hover:text-emerald-500 flex items-center justify-center gap-2 transition-colors border border-dashed border-gray-100 rounded-xl"
+                className="mt-6 w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] text-gray-300 hover:text-brand-500 flex items-center justify-center gap-2 transition-colors border border-dashed border-gray-100 rounded-xl"
               >
                 <ExternalLink className="w-3 h-3" />
                 Preview Public Page

@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    function validString(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+    function validContact() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name', 'email', 'message', 'timestamp', 'read'])
+        && d.keys().hasOnly(['name', 'email', 'message', 'timestamp', 'read'])
+        && validString(d.name, 120)
+        && validString(d.email, 254)
+        && d.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && validString(d.message, 5000)
+        && d.timestamp == request.time && d.read == false;
+    }
+    function validMail(id) {
+      let d = request.resource.data;
+      let contactPath = /databases/$(database)/documents/contacts/$(id);
+      let c = getAfter(contactPath).data;
+      return !exists(contactPath) && existsAfter(contactPath)
+        && d.keys().hasAll(['to', 'replyTo', 'message'])
+        && d.keys().hasOnly(['to', 'replyTo', 'message'])
+        && d.to == ['contact@wpomalaza.com']
+        && d.replyTo == c.email
+        && d.message is map
+        && d.message.keys().hasAll(['subject', 'text'])
+        && d.message.keys().hasOnly(['subject', 'text'])
+        && d.message.subject == 'New portfolio inquiry'
+        && d.message.text == 'Name: ' + c.name + '\nEmail: ' + c.email + '\nMessage: ' + c.message;
+    }
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+    match /settings/main {
+      allow read: if true;
+      allow write: if admin();
+    }
+    match /contacts/{id} {
+      allow create: if validContact()
+        && existsAfter(/databases/$(database)/documents/mail/$(id))
+        && !exists(/databases/$(database)/documents/mail/$(id));
+      allow read, update, delete: if admin();
+    }
+    match /mail/{id} {
+      allow create: if validMail(id);
+      allow read, delete: if admin();
+    }
+    match /proposals/{id} {
+      allow list, create, delete: if admin();
+      // Sent links are bearer links; draft documents and collection listing are private.
+      allow get: if admin() || resource.data.status in ['sent', 'accepted'];
+      allow update: if admin() || (
+        resource.data.status == 'sent'
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'acceptedAt', 'acceptedSignature'])
+        && request.resource.data.acceptedAt == request.time
+        && validString(request.resource.data.acceptedSignature, 120)
+      );
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

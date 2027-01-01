@@ -34,8 +34,8 @@ export default function Hero() {
           
           <div className="text-center lg:text-left space-y-6 lg:space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000 lg:flex-[1.6] order-1 lg:order-none">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-black tracking-[0.2em] uppercase shadow-sm border border-emerald-100/50">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+              <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-brand-50 text-brand-600 text-[10px] font-black tracking-[0.2em] uppercase shadow-sm border border-brand-100/50">
+                <Sparkles className="w-3.5 h-3.5 text-brand-500" />
                 {settings.hero_welcome || t.hero.welcome}
               </div>
               
@@ -43,18 +43,18 @@ export default function Hero() {
                 {settings.hero_tagline ? (
                   settings.hero_tagline.split(new RegExp(`(${settings.name})`, 'gi')).map((part, i) => 
                     part.toLowerCase() === settings.name.toLowerCase() 
-                      ? <span key={i} className="text-emerald-500">{part}</span> 
+                      ? <span key={i} className="text-brand-500">{part}</span> 
                       : part
                   )
                 ) : (
                   <>
-                    {t.hero.intro} <span className="text-emerald-500">{settings.name}</span>, <br className="hidden md:block" /> {t.hero.professionalIntro} <span className="relative inline-block">{t.hero.professionalTitle}<span className="absolute bottom-2 left-0 w-full h-3 bg-emerald-100 -z-10 -rotate-1 rounded-full opacity-60"></span></span>
+                    {t.hero.intro} <span className="text-brand-500">{settings.name}</span>, <br className="hidden md:block" /> {t.hero.professionalIntro} <span className="relative inline-block">{t.hero.professionalTitle}<span className="absolute bottom-2 left-0 w-full h-3 bg-brand-100 -z-10 -rotate-1 rounded-full opacity-60"></span></span>
                   </>
                 )}
               </h1>
             </div>
             
-            <p className="hidden lg:block text-xl md:text-2xl text-gray-400 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed italic border-l-4 border-emerald-500 pl-8">
+            <p className="hidden lg:block text-xl md:text-2xl text-gray-400 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed italic border-l-4 border-brand-500 pl-8">
               {settings.title}
             </p>
 
@@ -62,14 +62,14 @@ export default function Hero() {
             <div className="hidden lg:flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5 pt-8">
               <Link
                 href="#projects"
-                className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-5 bg-gray-900 text-white rounded-[2rem] font-black text-lg hover:bg-emerald-600 hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-gray-900/10"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-5 bg-gray-900 text-white rounded-[2rem] font-black text-lg hover:bg-brand-600 hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-gray-900/10"
               >
                 {t.hero.viewProjects}
                 <ArrowRight className="w-6 h-6" />
               </Link>
               <Link
                 href="#contact"
-                className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-5 bg-white text-gray-900 border-2 border-gray-100 rounded-[2rem] font-black text-lg hover:border-emerald-500 hover:text-emerald-600 transition-all active:scale-95 shadow-sm"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-5 bg-white text-gray-900 border-2 border-gray-100 rounded-[2rem] font-black text-lg hover:border-brand-500 hover:text-brand-600 transition-all active:scale-95 shadow-sm"
               >
                 {t.hero.contactMe}
               </Link>
@@ -78,8 +78,8 @@ export default function Hero() {
 
           <div className="relative animate-in fade-in zoom-in duration-1000 delay-200 lg:flex-1 order-2 lg:order-none lg:pt-24">
              <div className="relative w-64 h-64 md:w-[380px] md:h-[380px] mx-auto lg:ml-auto lg:mr-0">
-                <div className="absolute inset-0 bg-emerald-500 rounded-[3rem] rotate-6 opacity-10 animate-pulse transition-transform duration-1000" />
-                <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-blue-500/20 rounded-[3rem] -rotate-3" />
+                <div className="absolute inset-0 bg-brand-500 rounded-[3rem] rotate-6 opacity-10 animate-pulse transition-transform duration-1000" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/20 to-blue-500/20 rounded-[3rem] -rotate-3" />
                 <div className="relative w-full h-full rounded-[3.5rem] bg-gray-50 overflow-hidden border-8 border-white shadow-2xl shadow-gray-200/50">
                   {settings.profile_image_url ? (
                      <Image 

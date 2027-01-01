@@ -50,35 +50,35 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group transition-transform active:scale-95">
-          <div className="relative w-10 h-10 bg-emerald-50 rounded-xl overflow-hidden shadow-sm group-hover:shadow-emerald-500/10 transition-all border border-emerald-100/50">
+          <div className="relative w-10 h-10 bg-brand-50 rounded-xl overflow-hidden shadow-sm group-hover:shadow-brand-500/10 transition-all border border-brand-100/50">
             <Image 
-              src="/icon.png" 
+              src="/icon.png?v=6" 
               alt="WP Logo" 
               fill 
               className="object-cover p-1"
             />
           </div>
-          <span className="text-2xl font-black tracking-tight text-gray-900 group-hover:text-emerald-600 transition-colors">
+          <span className="text-2xl font-black tracking-tight text-gray-900 group-hover:text-brand-600 transition-colors">
             WPomalaza
           </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          <Link href="#about" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition-colors uppercase tracking-wider">
+          <Link href="#about" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors uppercase tracking-wider">
             {t.nav.about}
           </Link>
-          <Link href="#projects" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition-colors uppercase tracking-wider">
+          <Link href="#projects" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors uppercase tracking-wider">
              {t.nav.projects}
           </Link>
           <div className="flex items-center gap-4 border-l border-gray-200 pl-8">
-            <button className="p-2 text-gray-400 hover:text-emerald-600 transition-colors" aria-label="Search" suppressHydrationWarning>
+            <button className="p-2 text-gray-400 hover:text-brand-600 transition-colors" aria-label="Search" suppressHydrationWarning>
               <Search className="w-5 h-5" />
             </button>
             <LanguageSwitcher />
             <Link 
               href="#contact" 
-              className="px-6 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full text-sm font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/20 active:scale-95"
+              className="px-6 py-2 bg-brand-500 hover:bg-brand-600 text-white rounded-full text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/20 active:scale-95"
               suppressHydrationWarning
             >
               {t.nav.contact}
@@ -119,7 +119,7 @@ export default function Navbar() {
               </div>
               <Link 
                 href="#contact" 
-                className="w-full py-4 bg-emerald-500 text-white rounded-xl text-center font-bold"
+                className="w-full py-4 bg-brand-500 text-white rounded-xl text-center font-bold"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {t.nav.contact}

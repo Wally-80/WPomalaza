@@ -114,7 +114,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-6 animate-in fade-in duration-300">
-      <div className="bg-white max-w-2xl w-full rounded-[2.5rem] shadow-2xl shadow-emerald-500/10 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white max-w-2xl w-full rounded-[2.5rem] shadow-2xl shadow-brand-500/10 overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-8 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
           <h2 className="text-2xl font-extrabold text-gray-900">
             {initialData ? 'Edit Project' : 'Add New Project'}
@@ -132,7 +132,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-bold transition-all"
+              className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-bold transition-all"
               placeholder="e.g. E-commerce Platform"
               required
             />
@@ -144,7 +144,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
             <textarea
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
+              className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-medium transition-all"
               placeholder="Tell us about this project..."
               rows={4}
               required
@@ -154,8 +154,8 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
           {/* Project Image */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-gray-400 uppercase tracking-widest pl-1">Project Mockup / Logo</label>
-            <div className="flex items-center gap-6 p-6 md:p-8 bg-emerald-50/50 border-2 border-dashed border-emerald-200 rounded-[2rem] hover:bg-emerald-50 transition-colors">
-              <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center text-emerald-500 shadow-sm overflow-hidden flex-shrink-0">
+            <div className="flex items-center gap-6 p-6 md:p-8 bg-brand-50/50 border-2 border-dashed border-brand-200 rounded-[2rem] hover:bg-brand-50 transition-colors">
+              <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center text-brand-500 shadow-sm overflow-hidden flex-shrink-0">
                 {imageFile ? (
                   <img src={URL.createObjectURL(imageFile)} className="w-full h-full object-contain p-1" />
                 ) : formData.image_url ? (
@@ -174,12 +174,12 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
                 />
                 <label 
                   htmlFor="image-upload"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-emerald-600 rounded-xl font-bold cursor-pointer hover:bg-emerald-600 hover:text-white transition-all shadow-sm active:scale-95"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-brand-600 rounded-xl font-bold cursor-pointer hover:bg-brand-600 hover:text-white transition-all shadow-sm active:scale-95"
                 >
                   <Plus className="w-5 h-5" />
                   Choose Image
                 </label>
-                <p className="text-xs text-emerald-600/60 mt-2 font-medium italic">Recommended: 1200x800px</p>
+                <p className="text-xs text-brand-600/60 mt-2 font-medium italic">Recommended: 1200x800px</p>
               </div>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
                  type="text"
                  value={formData.live_url}
                  onChange={(e) => setFormData({ ...formData, live_url: e.target.value })}
-                 className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
+                 className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-medium transition-all"
                  placeholder="https://..."
                />
              </div>
@@ -202,7 +202,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
                  type="text"
                  value={formData.github_url}
                  onChange={(e) => setFormData({ ...formData, github_url: e.target.value })}
-                 className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-medium transition-all"
+                 className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-medium transition-all"
                  placeholder="https://github.com/..."
                />
              </div>
@@ -212,7 +212,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
                  type="number"
                  value={formData.display_order}
                  onChange={(e) => setFormData({ ...formData, display_order: parseInt(e.target.value) || 1 })}
-                 className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-bold transition-all"
+                 className="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-brand-500 text-gray-900 font-bold transition-all"
                  placeholder="1"
                  min="1"
                />
@@ -260,7 +260,7 @@ export default function ProjectForm({ initialData, onClose, onSuccess }: Project
             className={`flex-[2] flex items-center justify-center gap-3 py-4 rounded-2xl font-bold text-lg transition-all shadow-lg active:scale-95 ${
               loading 
                 ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-emerald-500 text-white shadow-emerald-500/20 hover:bg-emerald-600 hover:shadow-emerald-500/40'
+                : 'bg-brand-500 text-white shadow-brand-500/20 hover:bg-brand-600 hover:shadow-brand-500/40'
             }`}
           >
             {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
